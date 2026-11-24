@@ -1,5 +1,5 @@
 
----
+___
 ##### DECIDABLE LANGUAGES
 
  This section gives some examples of languages decidable by algorithms, focusing on problems concerning automata and grammars. We encode computational problems as languages: testing whether an object has a property becomes testing membership in a language. Showing that the language is decidable is the same as showing that the problem is decidable.

@@ -1,5 +1,5 @@
 
----
+___
 ##### THEOREM 5.1 : HALT_TM IS UNDECIDABLE - (PAGE 216)
 #THEOREM27
 

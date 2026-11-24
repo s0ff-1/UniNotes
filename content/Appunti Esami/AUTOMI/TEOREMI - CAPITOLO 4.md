@@ -1,5 +1,5 @@
 
----
+___
 ##### THEOREM 4.1 : A_DFA IS DECIDABLE - (PAGE 194)
 #THEOREM19
 

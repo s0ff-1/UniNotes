@@ -320,5 +320,5 @@ First modify $P$ as in Lemma 2.41, so that it always reads the entire input and,
 
 This $P'$ accepts exactly the strings $w$ such that $w\dashv \in A\dashv$, i.e. $w \in A$.
 
----
+
 

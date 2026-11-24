@@ -96,6 +96,7 @@ $$\delta : Q \times \Gamma^k \longrightarrow Q \times \Gamma^k \times \{L,R,S\}^
 
 ##### THEOREMS LINKED:
 - [[TEOREMI - CAPITOLO 3#THEOREM 3.13 MULTITAPE → SINGLE-TAPE - (PAGE 177)|THEOREM 3.13]]
+- [[TEOREMI - CAPITOLO 3#COROLLARY 3.15 TURING-RECOGNIZABLE ↔ MULTITAPE - (PAGE 178)|COROLLARY 3.15]]
 
 ---
 ###### NONDETERMINISTIC TURING MACHINES
@@ -107,5 +108,9 @@ Its computation is a **tree**; the machine accepts if **some branch** reaches th
 > [!info] THEOREM 3.16: Every nondeterministic Turing machine has an equivalent deterministic Turing machine.
 > **Proof idea:** let $D$ try all branches of $N$'s computation tree. A **depth-first** search is wrong: it could follow an infinite branch forever and miss an accepting configuration on another branch. Use **breadth-first search**, which visits all nodes at depth $d$ before any node at depth $d+1$.
 
+> [!info] COROLLARY 3.19: A language is decidable if and only if some nondeterministic Turing machine decides it.
+
 ##### THEOREMS LINKED:
 - [[TEOREMI - CAPITOLO 3#THEOREM 3.16 NONDETERMINISTIC → DETERMINISTIC - (PAGE 178)|THEOREM 3.16]]
+- [[TEOREMI - CAPITOLO 3#COROLLARY 3.18 NONDETERMINISTIC RECOGNITION - (PAGE 180)|COROLLARY 3.18]]
+- [[TEOREMI - CAPITOLO 3#COROLLARY 3.19 NONDETERMINISTIC DECIDABILITY - (PAGE 180)|COROLLARY 3.19]]

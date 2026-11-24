@@ -27,6 +27,14 @@ $S$ simulates $M$ step by step and accepts exactly when $M$ accepts.
 ![[tm-3.13-multitape-single.gif]]
 
 ---
+##### COROLLARY 3.15 : TURING-RECOGNIZABLE ↔ MULTITAPE - (PAGE 178)
+#COROLLARY3
+
+**THESIS**: A language is Turing-recognizable if and only if some multitape Turing machine recognizes it.
+
+**PROOF**: A single-tape TM is a special case of a multitape TM (take $k=1$), so every Turing-recognizable language is recognized by a multitape TM. Conversely, by Theorem 3.13, every multitape TM has an equivalent single-tape TM, so every language recognized by a multitape TM is Turing-recognizable.
+
+---
 ##### THEOREM 3.16 : NONDETERMINISTIC → DETERMINISTIC - (PAGE 178)
 #THEOREM18
 
@@ -53,3 +61,22 @@ BFS guarantees that every node of the tree is eventually visited until an accept
 ##### ANIMATED PROCESS:
 
 ![[tm-3.16-nondeterministic-deterministic.gif]]
+
+---
+##### COROLLARY 3.18 : NONDETERMINISTIC RECOGNITION - (PAGE 180)
+#COROLLARY4
+
+**THESIS**: A language is Turing-recognizable if and only if some nondeterministic Turing machine recognizes it.
+
+**PROOF**: Any deterministic Turing machine is automatically a nondeterministic Turing machine, so one direction follows immediately: every Turing-recognizable language is recognized by some nondeterministic TM. Conversely, by Theorem 3.16, every nondeterministic TM has an equivalent deterministic TM, so every language recognized by a nondeterministic TM is Turing-recognizable.
+
+---
+##### COROLLARY 3.19 : NONDETERMINISTIC DECIDABILITY - (PAGE 180)
+#COROLLARY5
+
+**THESIS**: A language is decidable if and only if some nondeterministic Turing machine decides it.
+
+**PROOF IDEA**: A deterministic TM is automatically a nondeterministic TM, which gives one direction. For the other, modify the simulation of Theorem 3.16: if $N$ is a decider, every branch of its computation halts, so the computation tree has no infinite path. Since the tree is finitely branching, it is finite, and the BFS simulation eventually visits every node and halts.
+
+**PROOF**: Let $N$ be a nondeterministic TM that halts on every branch. In the BFS simulation $D$ of Theorem 3.16, $D$ enumerates addresses in string order and simulates the corresponding branch of $N$'s computation tree on $w$. Because $N$ halts on every branch, the tree has no infinite path; because each node has at most $b$ children, the tree is finitely branching, hence finite. 
+Therefore BFS visits all nodes and terminates: $D$ accepts if an accepting configuration is found and rejects once the tree is exhausted. Thus $D$ halts on every input and decides $L(N)$. The converse is immediate because every deterministic TM is a nondeterministic TM.

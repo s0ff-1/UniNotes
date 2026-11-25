@@ -1,6 +1,6 @@
-# OGA — Lezioni 6-7-8-10: Dalla start-up al Business Model Canvas
+# OGA — Lezioni 6 -7- 8 -10 - 14: Dalla start-up al Business Model Canvas
 
-> **Lezioni n. 6 (16/10), 7 (20/10), 8 (27/10) e 10 (10/11/2026)**
+> **Lezioni n. 6 (16/10), 7 (20/10), 8 (27/10) e 10 (10/11/2026) e 14 (24/11/2026)**
 > Appunti sintetici e lineari. Sono omesse le slide amministrative (Business Game, aggiornamento esonero, gruppi, questionario OPIS).
 
 ---
@@ -46,6 +46,27 @@
 28. [[OGA - Lezioni 6-7-8-10#28. Struttura dei costi|Struttura dei costi]]
 29. [[OGA - Lezioni 6-7-8-10#29. Esempi completi Google e Airbnb|Esempi completi: Google e Airbnb]]
 30. [[OGA - Lezioni 6-7-8-10#30. Glossario della lezione 10|Glossario della lezione 10]]
+
+### Parte V — Lezione 14: il Business Plan
+31. [[OGA - Lezioni 6-7-8-10#31. Il Business Plan cos'è e a cosa serve|Il Business Plan: cos'è e a cosa serve]]
+32. [[OGA - Lezioni 6-7-8-10#32. Le 12 sezioni del Business Plan|Le 12 sezioni del Business Plan]]
+33. [[OGA - Lezioni 6-7-8-10#33. Executive Summary|Executive Summary]]
+34. [[OGA - Lezioni 6-7-8-10#34. Il mercato di riferimento TAM SAM e SOM|Il mercato di riferimento: TAM, SAM e SOM]]
+35. [[OGA - Lezioni 6-7-8-10#35. Il problema|Il problema]]
+36. [[OGA - Lezioni 6-7-8-10#36. La soluzione|La soluzione]]
+37. [[OGA - Lezioni 6-7-8-10#37. La USP e la value proposition|La USP e la value proposition]]
+38. [[OGA - Lezioni 6-7-8-10#38. I competitor e i vantaggi competitivi|I competitor e i vantaggi competitivi]]
+39. [[OGA - Lezioni 6-7-8-10#39. La SWOT analysis|La SWOT analysis]]
+40. [[OGA - Lezioni 6-7-8-10#40. Business model strategia di marketing e vendite|Business model, strategia di marketing e vendite]]
+41. [[OGA - Lezioni 6-7-8-10#41. La roadmap|La roadmap]]
+42. [[OGA - Lezioni 6-7-8-10#42. Il team|Il team]]
+43. [[OGA - Lezioni 6-7-8-10#43. Il piano economico-finanziario|Il piano economico-finanziario]]
+44. [[OGA - Lezioni 6-7-8-10#44. La richiesta e l'utilizzo dei fondi|La richiesta e l'utilizzo dei fondi]]
+45. [[OGA - Lezioni 6-7-8-10#45. Il dossier completo|Il dossier completo]]
+46. [[OGA - Lezioni 6-7-8-10#46. La Sequoia Pitch Deck Guide|La Sequoia Pitch Deck Guide]]
+47. [[OGA - Lezioni 6-7-8-10#47. Il template Y Combinator|Il template Y Combinator]]
+48. [[OGA - Lezioni 6-7-8-10#48. Sequoia vs Y Combinator|Sequoia vs Y Combinator]]
+49. [[OGA - Lezioni 6-7-8-10#49. Glossario della lezione 14|Glossario della lezione 14]]
 
 ---
 
@@ -1023,4 +1044,411 @@ graph TD
 
 ---
 
-> **Collegamento tra le lezioni:** la lezione 6 racconta **come nasce e cresce** una start-up (bilancio, definizioni, hockey stick, start-up in Italia); la lezione 7 spiega **come si passa dall'idea al business model** (analisi, creatività, Canvas); la lezione 8 approfondisce **i 12 modelli di business**; la lezione 10 entra **dentro il Canvas**, blocco per blocco. In sintesi: **idea → modello di business → Canvas → business plan → impresa**.
+# PARTE V — LEZIONE 14: IL BUSINESS PLAN
+
+*Lezione n. 14 — 24/11/2026*
+
+## 31. Il Business Plan: cos'è e a cosa serve
+
+Il **Business Plan** è lo strumento essenziale per chiunque voglia **avviare o sviluppare un'attività**: una startup, un'azienda già consolidata o un progetto innovativo.
+
+Con il Business Plan è possibile:
+
+- **definire obiettivi chiari**;
+- **pianificare le strategie**;
+- **valutare la fattibilità economica**.
+
+Il piano mette insieme **elementi di natura qualitativa** (visione, mercato, team, posizionamento) ed **elementi di natura quantitativa** (ricavi, costi, investimenti, fabbisogno finanziario).
+
+```mermaid
+graph LR
+    BP["BUSINESS PLAN"] --> Q["ELEMENTI QUALITATIVI<br/>visione · mercato · team · USP"]
+    BP --> N["ELEMENTI QUANTITATIVI<br/>ricavi · costi · EBITDA · fondi"]
+    Q --> OB["3 OBIETTIVI<br/>1. definire obiettivi chiari<br/>2. pianificare le strategie<br/>3. valutare la fattibilità economica"]
+    N --> OB
+```
+
+> [!info] Il Business Plan è una mappa
+> Guida nel percorso imprenditoriale, **segnala le tappe fondamentali** e aiuta a **prevedere gli ostacoli** lungo il cammino.
+
+---
+
+## 32. Le 12 sezioni del Business Plan
+
+Il documento si articola in **12 sezioni**, che vanno dal quadro d'insieme fino ai numeri e alla richiesta di fondi.
+
+| # | Sezione | Domanda a cui risponde |
+|---|---|---|
+| 1 | **Executive Summary** | Perché questo progetto merita di essere letto? |
+| 2 | **Il mercato di riferimento** | Quanto è grande il mercato e chi sono i clienti? |
+| 3 | **Il problema** | Quale difficoltà del cliente vogliamo risolvere? |
+| 4 | **La soluzione** | Come la risolviamo, concretamente? |
+| 5 | **La USP** | Perché siamo unici, convincenti e duraturi? |
+| 6 | **I competitor** | Con chi ci confrontiamo? |
+| 7 | **Vantaggi competitivi e SWOT** | Cosa gioca a nostro favore e cosa contro? |
+| 8 | **Business model, marketing e vendite** | Come guadagniamo e come vendiamo? |
+| 9 | **La roadmap** | Che cosa faremo e quando? |
+| 10 | **Il team** | Chi lo farà e perché è la squadra giusta? |
+| 11 | **Il piano economico-finanziario** | Che numeri avremo nei prossimi 5 anni? |
+| 12 | **La richiesta e l'utilizzo dei fondi** | Quanti soldi servono, per cosa e con quale exit? |
+
+```mermaid
+graph TD
+    BP["12 SEZIONI<br/>DEL BUSINESS PLAN"] --> A["IDENTITÀ E OFFERTA<br/>1 Executive Summary<br/>3 Problema · 4 Soluzione · 5 USP"]
+    BP --> B["MERCATO E CONCORRENZA<br/>2 Mercato di riferimento<br/>6 Competitor · 7 Vantaggi e SWOT"]
+    BP --> C["STRATEGIA<br/>8 Business model, marketing e vendite<br/>9 Roadmap · 10 Team"]
+    BP --> D["ECONOMIA E FINANZA<br/>11 Piano economico-finanziario<br/>12 Richiesta e utilizzo dei fondi"]
+```
+
+---
+
+## 33. Executive Summary
+
+L'**Executive Summary** è la sezione **più importante**: è il **primo elemento esaminato dagli investitori**, che spesso decidono proprio in base a questa pagina se **continuare o interrompere la lettura** del documento.
+
+Deve contenere gli elementi più rilevanti del piano e spiegare in modo **chiaro e sintetico** i motivi che lo rendono **"unico"**. L'obiettivo è **catturare l'attenzione** del lettore e comunicare in modo chiaro ed efficace i punti chiave del progetto imprenditoriale.
+
+**Aspetti da trattare:**
+
+- gli **obiettivi principali** dell'azienda;
+- le **strategie chiave**;
+- le **previsioni finanziarie**;
+- i **prodotti/servizi** offerti;
+- i **punti di forza**;
+- i **fattori differenzianti**;
+- **perché merita attenzione e supporto**.
+
+> [!warning] Si scrive per ultima
+> È consigliabile redigere l'Executive Summary **per ultima**, quando ogni capitolo sarà stato attentamente completato e analizzato in tutte le sue parti. Si legge per prima, ma si scrive per ultima.
+
+---
+
+## 34. Il mercato di riferimento: TAM, SAM e SOM
+
+La sezione esplicita **a quale mercato** si rivolge l'azienda con il suo prodotto o servizio. È fondamentale mostrare:
+
+- **dati attendibili**, presi da **fonti terze da citare**;
+- **numeri "importanti"**: clienti potenziali o giro d'affari potenziale;
+- i **trend** del settore.
+
+Il mercato si scompone in **tre cerchi concentrici**, dal più grande al più piccolo:
+
+```mermaid
+graph TD
+    TAM["TAM — Total Addressable Market<br/>la domanda TOTALE di un<br/>determinato prodotto o servizio"] --> SAM["SAM — Served Addressable Market<br/>il mercato potenzialmente disponibile<br/>per la nostra offerta"]
+    SAM --> SOM["SOM — Serviceable & Obtainable Market<br/>il mercato che l'azienda<br/>può realisticamente raggiungere"]
+```
+
+| Sigla | Nome | Cosa misura | Come si stima |
+|---|---|---|---|
+| **TAM** | Total Addressable Market | La domanda **totale** di quel prodotto/servizio | **Top down**: dal mercato generale ai nostri clienti |
+| **SAM** | Served Addressable Market | Il mercato **potenzialmente disponibile** per noi | **Bottom up**: dai clienti raggiungibili ai ricavi |
+| **SOM** | Serviceable & Obtainable Market | Il mercato **realisticamente ottenibile** | La quota conquistabile nel breve periodo |
+
+> [!info] Attenzione al refuso
+> La slide riporta "*Servicealble* & Obtainable Market": la forma corretta è **Serviceable & Obtainable Market**.
+
+---
+
+## 35. Il problema
+
+Vanno descritte le **difficoltà dei clienti**: come vengono affrontate **attualmente** e **perché le soluzioni attuali sono inefficienti**.
+
+Il problema deve essere descritto **chiaramente**, ed è importante esprimere anche i **termini economici** del problema: quanto costa al cliente conviverci.
+
+```mermaid
+graph LR
+    P["IL PROBLEMA"] --> A["le difficoltà<br/>del cliente"]
+    P --> B["come vengono<br/>affrontate oggi"]
+    P --> C["perché le soluzioni<br/>attuali sono inefficienti"]
+    P --> D["quanto costa il problema<br/>in termini economici"]
+```
+
+---
+
+## 36. La soluzione
+
+In questa sezione si spiega **che cosa si propone come soluzione** ai problemi individuati.
+
+La spiegazione deve essere **sintetica ma chiara**, evitando **termini tecnici o poco comprensibili**, e deve descrivere i **benefici concreti** che la soluzione porta al cliente.
+
+> [!example] Lo strumento più efficace: gli use case
+> La descrizione della soluzione funziona molto meglio quando si racconta **un caso d'uso reale**: una situazione, un cliente, il problema e come la soluzione lo risolve. Il lettore **vede** il beneficio invece di doverlo dedurre.
+
+---
+
+## 37. La USP e la value proposition
+
+La **USP — Unique Selling Proposition** è una delle sezioni **più importanti**. Deve spiegare in maniera chiara:
+
+- **perché la proposta è unica** e convincente;
+- **perché durerà nel tempo**.
+
+È necessario **dimostrare che la soluzione migliora la vita dei clienti** ed evidenziare chiaramente che cosa rende l'azienda **così speciale**, che cosa la fa **funzionare**, quali sono le sue **intuizioni**.
+
+La base di partenza è la **value proposition** del Business Model Canvas (cfr. [[OGA - Lezioni 6-7-8-10#21. Proposta di valore|Proposta di valore]]).
+
+> [!example] Tre domande per scriverla
+> 1. **Perché siamo unici?** → che cosa offriamo che gli altri non offrono.
+> 2. **Perché siamo convincenti?** → quale beneficio concreto e misurabile portiamo.
+> 3. **Perché durerà?** → quale barriera (tecnologia, dati, rete, brand) protegge il vantaggio.
+
+---
+
+## 38. I competitor e i vantaggi competitivi
+
+Vanno individuati e indicati:
+
+1. i **principali competitor**, **diretti** e **indiretti**;
+2. i **vantaggi competitivi** rispetto a essi.
+
+| Tipo di competitor | Cosa fa | Esempio |
+|---|---|---|
+| **Diretto** | Offre **la stessa soluzione** allo stesso bisogno | Due app di consegna a domicilio |
+| **Indiretto** | Offre **una soluzione diversa** per lo stesso bisogno | La spesa al supermercato rispetto al delivery |
+
+Il confronto con **clienti, fornitori, esperti e referenti di associazioni** permette di ottenere **preziosi ragguagli sulla concorrenza**.
+
+> [!info] Il trucco suggerito a lezione
+> Mettetevi **nei panni dei vostri clienti** e **chiedete offerte ai concorrenti**: è il modo più diretto per vedere prezzi, condizioni e punti deboli della loro proposta.
+
+---
+
+## 39. La SWOT analysis
+
+La **SWOT analysis** incrocia i fattori **interni** ed **esterni** all'azienda su due assi: ciò che è **positivo** e ciò che è **negativo**.
+
+| | **Fattori interni** | **Fattori esterni** |
+|---|---|---|
+| **Positivi** | **S — Strengths**<br>Le cose che l'azienda fa bene · le qualità che la differenziano dai competitor · le risorse interne (personale specializzato, attrezzature particolari, ecc.) · proprietà intellettuale, tecnologie proprietarie | **O — Opportunities**<br>Mercati poco serviti di un prodotto specifico · pochi competitor nel settore · bisogni emergenti per un prodotto o servizio · copertura della stampa o dei media per l'azienda |
+| **Negativi** | **W — Weaknesses**<br>Le cose che mancano in azienda · le cose che i competitor fanno meglio · le limitazioni alle risorse · una USP poco chiara | **T — Threats**<br>Competizione emergente · cambiamenti regolatori nel settore · copertura delle stampa o dei media negativa · cambiamento della percezione dell'azienda da parte dei clienti |
+
+> [!info] Come si legge
+> **S** e **W** riguardano l'**interno** (dipendono da noi); **O** e **T** riguardano l'**esterno** (non dipendono da noi). Le forze servono a sfruttare le opportunità e a difendersi dalle minacce; le debolezze vanno chiuse o aggirate.
+
+---
+
+## 40. Business model, strategia di marketing e vendite
+
+Questa sezione risponde a due domande: **quale business model utilizzate** e **a chi vi rivolgete**.
+
+I **12 business model** sono quelli della lezione 8 (cfr. [[OGA - Lezioni 6-7-8-10#15. Panoramica dei 12 modelli|Panoramica dei 12 modelli]]): transazionale, marketplace, SaaS, freemium, pay as you go, noleggio, franchising, broker, community, affiliazione, inserzioni, donazione.
+
+**A chi ci si rivolge:**
+
+```mermaid
+graph LR
+    T["TARGET"] --> B2B["B2B<br/>business to business<br/>vendo ad altre imprese"]
+    T --> B2C["B2C<br/>business to consumer<br/>vendo ai consumatori finali"]
+    T --> B2B2C["B2B2C<br/>vendo a un'impresa<br/>che serve i consumatori finali"]
+```
+
+- **Strategia di marketing**: eventi, advertising online, influencer, ecc.
+- **Strategia di vendite**: diretta, indiretta, mista, con distributori, ecc.
+
+---
+
+## 41. La roadmap
+
+La **roadmap** illustra **come si pensa di sviluppare** il prodotto e la strategia di vendita: è una **timeline con le milestone più importanti**.
+
+```mermaid
+graph LR
+    M1["M1<br/>prototipo"] --> M2["M2<br/>certificazioni /<br/>prima serie"] --> M3["M3<br/>primi clienti<br/>e ricavi"] --> M4["M4<br/>scalabilità<br/>e nuovi mercati"]
+```
+
+Le milestone riguardano **tre fronti**:
+
+- **prodotto** — versioni, funzionalità, release;
+- **clienti** — primi contratti, crescita della base utenti, espansione geografica;
+- **risultati tecnici** fondamentali per lo sviluppo — certificazioni, prototipi, prima serie, ecc.
+
+---
+
+## 42. Il team
+
+Si presentano i **componenti principali del team** con le **esperienze rilevanti** ai fini del progetto.
+
+Per ogni componente indicare:
+
+- il **ruolo** ricoperto;
+- le **capacità**;
+- le **esperienze** che lo rendono **la persona giusta** all'interno del team.
+
+> [!info] Due consigli pratici
+> Inserire le **foto** dei componenti: permettono al lettore di **dare dei volti al progetto**. E soprattutto: i componenti devono avere **competenze complementari** (chi il prodotto, chi il mercato, chi i numeri), non tutti uguali.
+
+---
+
+## 43. Il piano economico-finanziario
+
+È il **cuore numerico** del Business Plan: **proiezioni economico-finanziarie a 5 anni** con **ricavi**, **costi** ed **EBITDA**.
+
+| Voce | Che cosa mostra |
+|---|---|
+| **Ricavi** | Le vendite previste anno per anno |
+| **Costi** | I costi operativi e gli investimenti necessari a produrle |
+| **EBITDA** | Il margine operativo, cioè **ricavi meno costi** |
+
+**Come si presenta:**
+
+- usare **grafici** per le proiezioni (barre ricavi/EBITDA affiancate, linee di crescita);
+- dare risalto ai **KPI più importanti** durante e alla fine del periodo considerato: numero di **utenti**, numero di **clienti**, numero di **paesi**, ecc.
+
+> [!warning] EBITDA: precisazione
+> La slide lo sintetizza come **Ricavi − Costi**. In realtà l'EBITDA (*Earnings Before Interest, Taxes, Depreciation and Amortization*) è il margine operativo **al lordo** di interessi, imposte e ammortamenti: è un'approssimazione utile nel pitch, ma nei prospetti veri va calcolato con attenzione.
+
+---
+
+## 44. La richiesta e l'utilizzo dei fondi
+
+La sezione risponde a tre domande:
+
+- qual è l'**importo totale dei fondi** necessari al piano di sviluppo?
+- qual è l'**importo richiesto** dalla società all'investitore finanziario?
+- qual è il **"timing" di utilizzo** dei capitali richiesti nei prossimi anni?
+
+Va comunicato in modo chiaro e diretto:
+
+- l'**importo** dei fondi richiesto;
+- il loro **utilizzo nel corso del tempo**;
+- i **risultati** che si raggiungono con quei fondi.
+
+L'obiettivo è **far capire come viene creato valore** con i fondi impiegati.
+
+> [!warning] L'exit e la valutazione
+> È importante far capire qual è la **exit dell'investitore** (potenziali acquirenti dell'azienda, quotazione dell'azienda, ecc.). **Non indicare la valutazione**, ma bisogna essere **pronti alla domanda**: l'investitore la farà.
+
+---
+
+## 45. Il dossier completo
+
+Il Business Plan non è un documento unico: per presentarsi agli investitori serve un **dossier** composto da **6 elementi**, ciascuno con un formato e una lunghezza precisi.
+
+| # | Componente | Lunghezza |
+|---|---|---|
+| 1 | **Executive Summary** | 1 pagina/slide |
+| 2 | **Teaser** | 3 pagine/slide |
+| 3 | **Business plan – Investor deck** | 10-12 slide |
+| 4 | **Relazione di accompagnamento** | 15-30 pagine |
+| 5 | **File Excel** con proiezioni economico-finanziarie complete | completo |
+| 6 | **CV del team di progetto** | completo |
+
+> [!info] La logica del dossier
+> Ogni pezzo ha un **lettore e un momento diversi**: l'Executive Summary apre, il Teaser incuriosisce, il deck convince a voce, la relazione approfondisce, l'Excel dimostra i numeri, i CV danno fiducia alle persone.
+
+---
+
+## 46. La Sequoia Pitch Deck Guide
+
+Sequoia ha pubblicato una **guida** per costruire il pitch deck, articolata in **11 punti** distribuiti su tre blocchi.
+
+```mermaid
+graph TD
+    S["SEQUOIA PITCH DECK"] --> A["1/3 — IL PERCHÉ<br/>Company purpose · Problem<br/>Solution · Why now?"]
+    S --> B["2/3 — IL COME<br/>Market potential · Competition<br/>Product · Business model"]
+    S --> C["3/3 — CHI E CON QUANTO<br/>Team · Financials · Vision"]
+```
+
+- **Company purpose** — definire l'azienda in **una sola frase dichiarativa**: la missione, non la lista delle funzionalità (è più difficile di quanto sembri).
+- **Problem** — descrivere il **dolore del cliente**: come viene affrontato oggi e quali sono i limiti delle soluzioni attuali.
+- **Solution** — spiegare l'**eureka moment**: perché la value proposition è unica e convincente, perché durerà e dove porterà. Dimostrare che migliora la vita del cliente, con **use case**.
+- **Why now?** — perché la soluzione **non è nata prima**: ricostruire l'evoluzione storica della categoria e i **trend recenti** che la rendono possibile.
+- **Market potential** — identificare cliente e mercato: calcolare **TAM (top down)**, **SAM (bottom up)** e **SOM**.
+- **Competition / alternatives** — competitor **diretti e indiretti** e un **piano per vincere** (lista dei vantaggi competitivi).
+- **Product** — line-up di prodotto (form factor, funzionalità, architettura, proprietà intellettuale) e **roadmap di sviluppo**.
+- **Business model** — modello di ricavo, pricing, dimensione media dell'account e **lifetime value**, modello di vendita e distribuzione, lista clienti/pipeline.
+- **Team** — la storia dei **founder** e dei key team member, **advisor** compresi.
+- **Financials** — se ci sono: **P&L**, stato patrimoniale, **cash flow**, **cap table**, la proposta (*the deal*).
+- **Vision** — se tutto va bene, **che cosa avremo costruito tra cinque anni?**
+
+Fonte: `https://articles.sequoiacap.com/writing-a-business-plan`
+
+---
+
+## 47. Il template Y Combinator
+
+Il **pitch deck template** di Y Combinator è pensato per il **seed round** e conta **10 punti**, anch'essi su tre blocchi.
+
+```mermaid
+graph TD
+    Y["Y COMBINATOR<br/>PITCH DECK"] --> A["1/3 — IL RACCONTO<br/>Title page · The problem<br/>The solution · The traction"]
+    Y --> B["2/3 — LE PROVE<br/>Other metrics · USP<br/>The business model · The market and the growth"]
+    Y --> C["3/3 — PERSONE E RICHIESTA<br/>The team · The Ask"]
+```
+
+- **Title page** — nome dell'azienda e **descrizione in una riga** di che cosa fate.
+- **The problem** — il problema, detto chiaramente; sono preziose le **conseguenze concrete** su persone e imprese reali.
+- **The solution** — che cosa fate, **nel minor numero possibile di parole**, con i **benefici concreti**.
+- **The traction** — mostrare i **numeri già ottenuti**: chiari, significativi, con un po' di contesto accanto al grafico.
+- **Other metrics** — eventuali **altre metriche** utili.
+- **USP** — che cosa vi rende speciali, che cosa fa funzionare il business, quali sono le vostre intuizioni (può richiedere più di una slide).
+- **The business model** — modello di business dettagliato: forse non conoscete tutti i dettagli, ma molti sì.
+- **The market and the growth** — quanto è grande il mercato, se crescerà, quanto denaro si può fare: convincere l'investitore che **farà molti soldi** con voi.
+- **The team** — perché il team è **particolarmente adatto** al problema: si parla dei **founder** (*"Nobody cares about your advisors"*).
+- **The Ask** — quanti soldi servono e **che cosa permettono di ottenere**; se si riesce a dire dove sarete **tra un anno** (pronti per il **Series A**), è un punto di forza.
+
+Fonte: `https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck`
+
+---
+
+## 48. Sequoia vs Y Combinator
+
+Entrambe le guide raccontano la **stessa storia**, ma con **accenti diversi**: Sequoia parte dalla **missione** e dal **perché ora**, Y Combinator dal **problema** e dalle **prove** (traction e metriche).
+
+| | **Sequoia** | **Y Combinator** |
+|---|---|---|
+| **Punto di partenza** | Company purpose: la missione in una frase | Title page + The problem |
+| **Insiste su** | **Why now?** e **Vision** a 5 anni | **Traction** e **metriche** |
+| **Mercato** | TAM top down, SAM bottom up, SOM | "The market and the growth": quanto denaro si può fare |
+| **Numeri** | Financials (P&L, cash flow, cap table) | Traction e other metrics prima dei financials |
+| **Team** | Founder + advisor | Solo i **founder** |
+| **Chiusura** | Vision: che cosa avrete costruito in 5 anni | The Ask: quanti soldi e dove sarete tra un anno (Series A) |
+
+```mermaid
+graph LR
+    P["PROBLEMA"] --> S["SOLUZIONE"] --> M["MERCATO"] --> B["BUSINESS MODEL"] --> T["TEAM"] --> A["ASK"]
+```
+
+> [!info] Il pitch deck è il Business Plan in formato sintetico
+> Le 12 sezioni del Business Plan sono la **versione estesa**; il pitch deck è la **versione da presentare a voce** in 10-12 slide. Cambia il contenitore, non la sostanza: problema, soluzione, mercato, modello, team, richiesta.
+
+---
+
+## 49. Glossario della lezione 14
+
+| Termine | Significato essenziale |
+|---|---|
+| **Business Plan** | Strumento che definisce obiettivi, strategie e fattibilità economica di un progetto. |
+| **Executive Summary** | Sintesi iniziale del piano: obiettivi, strategie, numeri, punti di forza, fattori differenzianti. |
+| **Teaser** | Documento brevissimo (3 slide) che incuriosisce l'investitore. |
+| **Investor deck** | Presentazione sintetica del business plan (10-12 slide). |
+| **Pitch deck** | La presentazione che si mostra a voce agli investitori. |
+| **TAM** | Total Addressable Market: la domanda totale di quel prodotto/servizio. |
+| **SAM** | Served Addressable Market: il mercato potenzialmente disponibile. |
+| **SOM** | Serviceable & Obtainable Market: il mercato realisticamente raggiungibile. |
+| **USP** | Unique Selling Proposition: ciò che rende la proposta unica, convincente e duratura. |
+| **Value proposition** | Pacchetto di prodotti/servizi che crea valore per un segmento (dal Canvas). |
+| **SWOT** | Analisi di Strengths, Weaknesses, Opportunities, Threats. |
+| **Competitor diretto** | Offre la stessa soluzione allo stesso bisogno. |
+| **Competitor indiretto** | Offre una soluzione diversa per lo stesso bisogno. |
+| **Vantaggio competitivo** | Ciò che ci fa preferire rispetto ai concorrenti. |
+| **B2B** | Business to business: si vende ad altre imprese. |
+| **B2C** | Business to consumer: si vende ai consumatori finali. |
+| **B2B2C** | Si vende a un'impresa che serve i consumatori finali. |
+| **Roadmap** | Timeline con le milestone di prodotto, clienti e risultati tecnici. |
+| **Milestone** | Tappa fondamentale del percorso di sviluppo. |
+| **KPI** | Indicatore chiave di prestazione (utenti, clienti, paesi…). |
+| **EBITDA** | Margine operativo al lordo di interessi, imposte e ammortamenti. |
+| **Exit** | Il modo in cui l'investitore incassa (cessione, quotazione…). |
+| **Series A** | Primo round di finanziamento istituzionale dopo il seed. |
+| **Cap table** | Prospetto delle quote societarie e della loro distribuzione. |
+| **P&L** | Profit and Loss: conto economico. |
+| **Cash flow** | Flusso di cassa. |
+| **Traction** | Le prove di mercato già ottenute (utenti, ricavi, crescita). |
+| **Use case** | Caso d'uso concreto che mostra il beneficio della soluzione. |
+| **Why now?** | Perché la soluzione è possibile e necessaria proprio adesso. |
+
+---
+
+> **Collegamento tra le lezioni:** la lezione 6 racconta **come nasce e cresce** una start-up (bilancio, definizioni, hockey stick, start-up in Italia); la lezione 7 spiega **come si passa dall'idea al business model** (analisi, creatività, Canvas); la lezione 8 approfondisce **i 12 modelli di business**; la lezione 10 entra **dentro il Canvas**, blocco per blocco; la lezione 14 trasforma tutto questo nel **Business Plan** e nel **pitch deck** per gli investitori. In sintesi: **idea → modello di business → Canvas → business plan → pitch deck → impresa**.

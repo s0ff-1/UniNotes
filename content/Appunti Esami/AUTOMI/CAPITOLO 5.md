@@ -155,70 +155,102 @@ Recall from Chapter 4 that a language is decidable iff it is both Turing-recogni
 - [[TEOREMI - CAPITOLO 5#THEOREM 5.30 EQ_TM IS NEITHER RECOGNIZABLE NOR CO-RECOGNIZABLE - (PAGE 238)|THEOREM 5.30]]
 
 ---
+
 ##### GÖDEL'S INCOMPLETENESS THEOREMS
 
-> [!info] NOT IN SIPSER:
-> This section goes beyond the book. It follows the course notes (Chapter 3, §3.6) and uses the undecidability of $HALT_{TM}$ from §5.1 to prove both incompleteness theorems.
+> [!info] SOURCE:
+> This section is **not in Sipser**. It follows lecture 16 and §3.6 of the course notes, and uses the undecidability of $HALT_{TM}$ from §5.1.
 
-At the beginning of the 20th century, at the International Congress of Mathematicians in Paris, **David Hilbert** presented the 23 problems on which, in his view, mathematical research would be based for the following century. Among his goals was the **formalization of mathematics**: rewriting its foundations in terms of logical truths and rigorous rules, i.e. building a logical system — an algorithmic procedure generating every possible theorem from the axioms — and proving that this system is:
+At the beginning of the 20th century, at the International Congress of Mathematicians in Paris, **David Hilbert** presented the 23 problems on which, in his view, mathematical research would be based for the following century. His goal was the **formalization of mathematics**: rewriting its foundations in **first-order logic** — variables $x,y$, connectives $\lor,\land,\neg,\to$ — on top of axioms such as those of Peano for $\mathbb{N}$ or of Zermelo–Fraenkel for sets. The aim was a **proof system**, an algorithmic procedure generating every possible theorem, and the proof that this system is:
 1. **consistent**: it cannot derive contradictions;
-2. **complete**: it can prove every true statement;
+2. **complete**: it can decide every statement;
 3. **decidable**: an algorithm exists that determines the truth or falsity of every statement.
 
-This programme is known as **Hilbert's programme**: the hope that mathematics could rest on perfectly solid, mechanically verifiable foundations.
-
-In 1931 **Kurt Gödel** proved a result that destroyed this hope: no logical system powerful enough to contain arithmetic — hence every system of interest — can be **both consistent and complete**. This is the **first incompleteness theorem**. Turing later showed that no such system is **decidable** either, since otherwise it could be used to decide $HALT_{TM}$: the third requirement of Hilbert fails as well. Between the two remaining properties we care much more about **consistency**: we can reluctantly accept that some true statements are unprovable, but not that the system derives both a statement and its negation.
-
-Gödel also proved a **second incompleteness theorem**: no consistent system can prove **its own consistency**. Consequently we can only hope that **ZFC** (Zermelo–Fraenkel with the Axiom of Choice), the system used for the foundations of mathematics, is consistent — which, by the first theorem, makes it incomplete.
+This is **Hilbert's programme**. In 1931 **Kurt Gödel** proved that no system powerful enough to contain arithmetic can be **both consistent and complete**: the **first incompleteness theorem**. Turing then showed that no such system is **decidable** either, since otherwise it could be used to decide $HALT_{TM}$: the third requirement fails as well. Between the two remaining properties we care much more about **consistency**: we can accept that some true statements are unprovable, but not that the system derives both a statement and its negation. Gödel also proved a **second incompleteness theorem**: no consistent system can prove **its own consistency**. Hence we can only hope that **ZFC**, the system used for the foundations of mathematics, is consistent — which, by the first theorem, makes it incomplete.
 
 > [!example] DEFINITION: PROOF SYSTEM
 > A logical system $\Pi$ is a **proof system** if:
 > 	1. it has a set of **logical rules** through which deductions are made;
-> 	2. every proof $w$ that $\Pi$ can produce has an **encoding** $\langle w\rangle$ describing it;
-> 	3. there is a **decider** $V_\Pi$ such that, for every $\langle x,w\rangle \in \Sigma^*$, $\langle x,w\rangle \in L(V_\Pi)$ iff $w$ is a proof in $\Pi$ of the statement $x$.
+> 	2. every statement $x$ has an **encoding** $\langle x\rangle$, a finite string;
+> 	3. every proof $\pi$ has an **encoding** $\langle\pi\rangle$, a finite string;
+> 	4. there is a **decider** $V_\Pi$ such that, for every $\langle x,\pi\rangle \in \Sigma^*$, $\langle x,\pi\rangle \in L(V_\Pi)$ iff $\pi$ is a valid proof of $x$ in $\Pi$.
 
 > [!example] DEFINITION:
 > A statement $\langle x\rangle \in \Sigma^*$ is:
-> 	4. **provable** in $\Pi$ iff there exists $\langle w\rangle \in \Sigma^*$ with $\langle x,w\rangle \in L(V_\Pi)$;
-> 	5. **independent** of $\Pi$ iff neither $x$ nor $\neg x$ is provable in $\Pi$.
+> 	1. **provable** in $\Pi$ iff there exists $\langle\pi\rangle$ with $\langle x,\pi\rangle \in L(V_\Pi)$;
+> 	2. **independent** of $\Pi$ iff neither $x$ nor $\neg x$ is provable in $\Pi$.
 >
 > A proof system $\Pi$ is:
-> 	6. **consistent** if for every $x$ at most one of $x$ and $\neg x$ is provable;
-> 	7. **sound** if every provable statement is true;
-> 	8. **complete** if every true statement is provable;
-> 	9. **incomplete** if some statement is independent.
+> 	1. **consistent** if for every $x$ at most one of $x$ and $\neg x$ is provable;
+> 	2. **valid** (or *sound*) if every provable statement is true;
+> 	3. **complete** if for every $x$ at least one of $x$ and $\neg x$ is provable;
+> 	4. **incomplete** if it is not complete, i.e. if some statement is independent.
 
-> [!info] OBSERVATION:
-> If $\Pi$ is **sound** then it is **consistent**: if $x$ is provable it is true, hence $\neg x$ is false and cannot be provable. The converse fails: a consistent system is not guaranteed to be sound.
+> [!info] NOTE ON COMPLETENESS:
+> For a **valid** system this definition is equivalent to "every true statement is provable": if $x$ is true then $\neg x$ cannot be provable (it would be true), so completeness forces $x$ to be provable. For systems that are not valid the two notions differ, and the definition above is the one used in the course.
 
-The bridge to computability is that a system able to contain arithmetic can **describe the computation of a Turing machine**. This lets us replace the notion of truth with a machine searching for proofs.
+> [!info] OBSERVATIONS:
+> 	1. If $\Pi$ is **valid** then it is **consistent**: a proof of $x$ makes $x$ true, so $\neg x$ is false and cannot be provable.
+> 	2. If $\Pi$ is **consistent and complete**, then for every $x$ **exactly one** of $x$ and $\neg x$ is provable.
+> 	3. If $\Pi$ is **valid and complete**, then for every $x$ exactly one of $x$ and $\neg x$ is provable, **and it is the true one**.
 
-> [!info] PROPOSITION: NO SYSTEM IS BOTH SOUND AND COMPLETE.
-> **Proof idea:** build the machine $P_\Pi$ that, on input $\langle x\rangle$, searches all strings in order of increasing length and accepts if it finds a proof of $x$, rejects if it finds a proof of $\neg x$. If $\Pi$ is sound and complete, a true statement has a proof and a false statement has a proof of its negation, so exactly one of the two searches succeeds: $P_\Pi$ is a **decider** for truth. Then the machine $D(\langle M,y\rangle) = P_\Pi(\langle\varphi_{M,y}\rangle)$, where $\varphi_{M,y}$ is the statement "$M(y)$ halts", would decide $HALT_{TM}$ — impossible.
+> [!info] TARSKI:
+> Completeness is not impossible in general: **Tarski's system** of elementary geometry (real closed fields) is valid, complete and decidable. The incompleteness theorems therefore do not say that mathematics cannot be formalized, but that **every system strong enough to contain arithmetic** must fail. The lecture also stresses that the notion of **truth** is what we would like to eliminate from the picture: this is the starting point of Tarski's undefinability of truth, which we will treat separately.
 
-> [!info] LEMMA: KNOWN COMPUTATIONS ARE PROVABLE.
-> If the computation of $M(x)$ has a **computation history whose behaviour is known**, then there is a proof in $\Pi$ describing it.
+The bridge to computability is that a system able to contain arithmetic can **describe the computation of a Turing machine**. From the verifier $V_\Pi$ we can build two machines.
+
+> [!info] THE PROVER:
+> $$P_\Pi = \text{“On input } \langle x\rangle:$$
+> 1. For every $k = 1,2,3,\dots$:
+> 2. For every $\pi$ with $|\pi| = k$:
+> 3. If $V_\Pi(\langle x,\pi\rangle)$ accepts, **return** $\pi$.”
 >
-> **Proof idea:** arithmetic can describe the work of a Turing machine, so a proof can emulate the head movements step by step. Note that the behaviour is known not only when $M(x)$ **halts**, but also when it goes into a **voluntary infinite loop**.
+> $P_\Pi$ is a **prover**, not a decider: it halts exactly when it finds a proof. Hence it **recognizes**
+> $$L_{PROVABLE} = \{\langle x\rangle \mid x \text{ is provable in } \Pi\}.$$
+
+> [!info] THE TRUTH MACHINE:
+> $$R_\Pi = \text{“On input } \langle x\rangle:$$
+> 4. For every $k = 1,2,3,\dots$:
+> 5. For every $\pi$ with $|\pi| = k$:
+> 6. If $V_\Pi(\langle x,\pi\rangle)$ accepts, **accept**.
+> 7. If $V_\Pi(\langle\neg x,\pi\rangle)$ accepts, **reject**.”
+>
+> Whether $R_\Pi$ is a decider depends on $\Pi$:
+> 	1. if $\Pi$ is **valid**, whenever $R_\Pi$ halts its answer is **correct**;
+> 	2. if $\Pi$ is **complete**, at least one of $x$ and $\neg x$ has a proof, so $R_\Pi$ always halts: it is a **decider**;
+> 	3. if $\Pi$ is **valid and complete**, then $R_\Pi(\langle x\rangle)$ accepts iff $x$ is **true**, so $R_\Pi$ decides the set of true statements.
+
+> [!info] PROPOSITION: NO SYSTEM IS BOTH VALID AND COMPLETE.
+> **Proof idea:** if $\Pi$ is valid and complete, $R_\Pi$ decides truth. Then
+> $$D(\langle M,w\rangle) = R_\Pi(\langle\text{“}M(w) \neq \infty\text{”}\rangle)$$
+> would decide $HALT_{TM}$, contradicting Theorem 5.1. Hence $\Pi$ cannot be both valid and complete.
+
+> [!info] LEMMA: EXECUTION TRACES ARE PROVABLE.
+> If a TM $M$ on input $w$ has an **execution trace of $t \ge 1$ steps**, then $\Pi$ has a proof of the statement describing it.
+>
+> **Proof idea:** arithmetic can encode the initial configuration and the configuration reached after $t$ steps, and each step is justified by the rules of $\Pi$. In particular, if $M(w)$ **halts**, then the statement "$M(w) \neq \infty$" is provable.
 
 > [!info] THEOREM: FIRST INCOMPLETENESS THEOREM.
-> If $\Pi$ is a proof system powerful enough to contain arithmetic and $\Pi$ is consistent, then $\Pi$ is incomplete.
+> If $\Pi$ is a proof system powerful enough to contain arithmetic and $\Pi$ is **consistent**, then $\Pi$ is **incomplete**.
 >
-> **Proof idea:** consider the self-referential statement
-> $$\varphi_{P_\Pi} = \text{“} P_\Pi(\langle P_\Pi\rangle) \text{ halts”.}$$
-> The machine $P_\Pi$ searches for a proof of $\varphi_{P_\Pi}$ and, if it finds one, enters a **voluntary loop**; it searches for a proof of $\neg\varphi_{P_\Pi}$ and, if it finds one, **halts**. If either statement were provable, the lemma would produce a proof of the other one, making $\Pi$ inconsistent. By consistency, $\varphi_{P_\Pi}$ is therefore **independent**; and since $P_\Pi$ then never finds a proof, it loops forever: $\neg\varphi_{P_\Pi}$ is **true but unprovable**.
+> **Proof idea:** build the diagonal machine
+> $$D = \text{“On input } \langle M\rangle:$$
+> 8. For every $k = 1,2,3,\dots$:
+> 9. For every $\pi$ with $|\pi| = k$:
+> 10. If $\pi$ proves “$M(\langle M\rangle) \neq \infty$”, enter a **voluntary loop**.
+> 11. If $\pi$ proves “$M(\langle M\rangle) = \infty$”, **halt**.”
+>
+> If “$D(\langle D\rangle) = \infty$” were provable, $D$ would halt, and the lemma would give a proof of “$D(\langle D\rangle) \neq \infty$”. If “$D(\langle D\rangle) \neq \infty$” were provable, $D$ would loop, and the (syntactic) loop would give a proof of “$D(\langle D\rangle) = \infty$”. In both cases $\Pi$ would be inconsistent, so by consistency neither statement is provable: the statement is **independent** and $\Pi$ is incomplete.
 
 **DIAGONAL MACHINE**:
 
 ```mermaid
 graph TD
-    start(( )) --> check["verify that x is a statement"]
-    check -->|no| rej(((reject)))
-    check -->|yes| k["k = 1"]
-    k --> gather["for each ⟨w⟩ with |w| = k"]
-    gather --> phi{"VΠ(φ, w) accepts?"}
-    phi -->|yes| loop["loop forever"]
-    phi -->|no| neg{"VΠ(¬φ, w) accepts?"}
+    start(( )) --> k["k = 1"]
+    k --> gather["for every π with |π| = k"]
+    gather --> pos{"π proves M(⟨M⟩) ≠ ∞ ?"}
+    pos -->|yes| loop["voluntary loop"]
+    pos -->|no| neg{"π proves M(⟨M⟩) = ∞ ?"}
     neg -->|yes| halt(((halt)))
     neg -->|no| next["k = k + 1"]
     next --> gather
@@ -229,17 +261,17 @@ graph TD
 > [!info] THEOREM: SECOND INCOMPLETENESS THEOREM.
 > If $\Pi$ is a proof system powerful enough to contain arithmetic and $\Pi$ is consistent, then $\Pi$ cannot prove the statement "$\Pi$ is consistent".
 >
-> **Proof idea:** formalize inside $\Pi$ the claim of the previous theorem ("if $\varphi$ or $\neg\varphi$ is provable, then $\Pi$ is inconsistent"). Assuming a proof of the consistency of $\Pi$, that formalized claim yields a proof that **neither** $\varphi_{P_\Pi}$ nor $\neg\varphi_{P_\Pi}$ is provable. But by construction of $P_\Pi$, "$\neg\varphi_{P_\Pi}$ is not provable" certifies that $P_\Pi(\langle P_\Pi\rangle)$ runs forever — that is, it is a proof of $\neg\varphi_{P_\Pi}$ itself. This contradicts the unprovability just established.
+> **Proof idea:** formalize inside $\Pi$ the claim of the previous theorem ("if one of the two statements is provable, then $\Pi$ is inconsistent"). Assuming a proof of the consistency of $\Pi$, that formalized claim yields a proof that **neither** statement is provable. But by construction of $D$, "$\neg\varphi$ is not provable" certifies that $D(\langle D\rangle)$ runs forever — that is, it is a proof of $\neg\varphi$ itself. This contradicts the unprovability just established.
 
 > [!warning] SKETCH:
-> The argument above is the one given in the course notes. The fully rigorous version requires the system to satisfy the **derivability conditions** (the proof predicate must itself be formalizable); we will refine this part with the professor's lecture notes.
+> The argument above is the one given in the course; the fully rigorous version requires the system to satisfy the **derivability conditions** (the proof predicate must itself be formalizable). The lecture announces the theorem but does not prove it; we will refine this part with the professor's notes.
 
 > [!info] COROLLARY:
-> If $\Pi$ is a proof system powerful enough to contain arithmetic and $\Pi$ is consistent, then $\Pi$ is **incomplete** and cannot prove **its own consistency**. Applied to **ZFC**, this means that we can only assume its consistency from the outside, and that it must leave some true statements unprovable.
+> If $\Pi$ is powerful enough to contain arithmetic and consistent, then $\Pi$ is **incomplete** and cannot prove **its own consistency**. This applies both to **ZFC** and to **Peano arithmetic**: we can only assume their consistency from the outside, and they must leave some true statements unprovable.
 
 ###### THEOREMS LINKED:
-- [[TEOREMI - CAPITOLO 5#PROPOSITION SOUND AND COMPLETE SYSTEMS - (COURSE NOTES, PAGE 116)|PROPOSITION — SOUND AND COMPLETE]]
-- [[TEOREMI - CAPITOLO 5#LEMMA KNOWN COMPUTATIONS ARE PROVABLE - (COURSE NOTES, PAGE 117)|LEMMA — KNOWN COMPUTATIONS]]
+- [[TEOREMI - CAPITOLO 5#PROPOSITION VALID AND COMPLETE SYSTEMS - (COURSE NOTES, PAGE 116)|PROPOSITION — VALID AND COMPLETE]]
+- [[TEOREMI - CAPITOLO 5#LEMMA EXECUTION TRACES ARE PROVABLE - (COURSE NOTES, PAGE 117)|LEMMA — EXECUTION TRACES]]
 - [[TEOREMI - CAPITOLO 5#THEOREM FIRST INCOMPLETENESS THEOREM - (COURSE NOTES, PAGE 118)|FIRST INCOMPLETENESS THEOREM]]
 - [[TEOREMI - CAPITOLO 5#THEOREM SECOND INCOMPLETENESS THEOREM - (COURSE NOTES, PAGE 119)|SECOND INCOMPLETENESS THEOREM]]
 - [[TEOREMI - CAPITOLO 5#COROLLARY CONSISTENCY, COMPLETENESS AND SELF-CONSISTENCY - (COURSE NOTES, PAGE 119)|COROLLARY — CONSISTENCY]]

@@ -134,3 +134,82 @@ $$M_2 = \text{“On any input:}$$
 The only difference from $F$ is in $M_1$, which now accepts every input. If $M$ accepts $w$, then $M_2$ accepts everything, so $L(M_1) = L(M_2) = \Sigma^*$ and $\langle M_1,M_2\rangle \in EQ_{TM}$. If $M$ does not accept $w$, then $L(M_2) = \emptyset \neq \Sigma^* = L(M_1)$ and $\langle M_1,M_2\rangle \notin EQ_{TM}$. Hence $g$ computed by $G$ reduces $A_{TM}$ to $EQ_{TM}$, i.e. $\overline{A_{TM}} \le_m \overline{EQ_{TM}}$. Since $\overline{A_{TM}}$ is not Turing-recognizable, Corollary 5.29 implies that $\overline{EQ_{TM}}$ is not Turing-recognizable, that is, $EQ_{TM}$ is not co-Turing-recognizable.
 
 Therefore $EQ_{TM}$ is neither Turing-recognizable nor co-Turing-recognizable.
+
+---
+##### PROPOSITION : VALID AND COMPLETE SYSTEMS - (COURSE NOTES, PAGE 116)
+#PROPOSITION1
+
+**THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic. Then $\Pi$ cannot be both **valid** and **complete**.
+
+**PROOF**: Define
+$$R_\Pi = \text{“On input } \langle x\rangle:$$
+1. For every $k = 1,2,3,\dots$:
+2. For every $\pi \in \Sigma^*$ with $|\pi| = k$:
+3. If $V_\Pi(\langle x,\pi\rangle)$ accepts, accept.
+4. If $V_\Pi(\langle\neg x,\pi\rangle)$ accepts, reject.”
+
+Assume that $\Pi$ is valid and complete.
+- **Termination.** For every statement $x$, by the principle of excluded middle at least one of $x$ and $\neg x$ is true; by completeness at least one of them is provable; the search therefore finds a proof and $R_\Pi$ halts.
+- **Correctness.** If $R_\Pi$ accepts, it has found a proof of $x$, so $x$ is true by validity. If $R_\Pi$ rejects, it has found a proof of $\neg x$, so $\neg x$ is true by validity, i.e. $x$ is false.
+
+Hence $R_\Pi$ is a decider and
+$$L(R_\Pi) = \{\langle x\rangle \mid x \text{ is true}\}.$$
+Now let $M$ be a TM and $w \in \Sigma^*$, and consider the statement
+$$\varphi_{M,w} = \text{“}M(w) \neq \infty\text{”}$$
+("$M$ halts on $w$"), which $\Pi$ can express because it contains arithmetic. Define $D(\langle M,w\rangle) = R_\Pi(\langle\varphi_{M,w}\rangle)$. Since $R_\Pi$ is a decider, so is $D$, and $L(D) = HALT_{TM}$. But $HALT_{TM}$ is undecidable (Theorem 5.1), a contradiction. Hence $\Pi$ cannot be both valid and complete.
+
+---
+##### LEMMA : EXECUTION TRACES ARE PROVABLE - (COURSE NOTES, PAGE 117)
+#LEMMA6
+
+**THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic, $M$ a TM and $w \in \Sigma^*$. If the computation of $M$ on $w$ has an execution trace of $t \ge 1$ steps, then there is a proof in $\Pi$ of the statement describing it. In particular, if $M(w)$ halts, then "$\varphi_{M,w} = \text{“}M(w)\neq\infty\text{”}$" is provable in $\Pi$.
+
+**PROOF**: Since $\Pi$ contains arithmetic, it can encode configurations of $M$ as strings. Let $C_0$ be the initial configuration and $C_t$ the configuration reached after $t$ steps. The statement
+$$C_0 \text{ is the initial configuration} \;\wedge\; C_{i+1} \text{ follows from } C_i \text{ for } i = 0,\dots,t-1$$
+is expressible in arithmetic, and each of the $t$ transitions is justified by applying the rules of $\Pi$. Their repeated application yields a proof in $\Pi$ that emulates the head movements step by step and describes the trace up to $C_t$.
+
+**NOTE**: a **voluntary infinite loop** is a syntactic property of the machine: the description of $M$ itself shows that it will never halt, so the statement "$M(w)=\infty$" is also provable, even though no finite trace contains the whole computation.
+
+---
+##### THEOREM : FIRST INCOMPLETENESS THEOREM - (COURSE NOTES, PAGE 118)
+#THEOREM33
+
+**THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic. If $\Pi$ is consistent, then $\Pi$ is incomplete, i.e. there exists a statement independent of $\Pi$.
+
+**PROOF**: Define
+$$D = \text{“On input } \langle M\rangle:$$
+1. For every $k = 1,2,3,\dots$:
+2. For every $\pi \in \Sigma^*$ with $|\pi| = k$:
+3. If $\pi$ proves “$M(\langle M\rangle) \neq \infty$”, enter a voluntary loop.
+4. If $\pi$ proves “$M(\langle M\rangle) = \infty$”, halt.”
+
+**Claim.** If “$D(\langle D\rangle) \neq \infty$” or “$D(\langle D\rangle) = \infty$” is provable, then $\Pi$ is inconsistent.
+
+- Suppose “$D(\langle D\rangle) = \infty$” is provable. Then $D$ finds such a proof and, by step 4, **halts** on input $\langle D\rangle$. Its execution trace is finite, so by Lemma 6 there is a proof of “$D(\langle D\rangle) \neq \infty$”. Hence both statements are provable.
+- Suppose “$D(\langle D\rangle) \neq \infty$” is provable. Then $D$ finds such a proof and, by step 3, **loops forever** on input $\langle D\rangle$. This is a voluntary loop, so by Lemma 6 there is a proof of “$D(\langle D\rangle) = \infty$”. Again both statements are provable.
+
+Assume now that $\Pi$ is consistent. By the contrapositive of the claim, neither “$D(\langle D\rangle) \neq \infty$” nor “$D(\langle D\rangle) = \infty$” is provable in $\Pi$: the statement is **independent**. Hence $\Pi$ is incomplete.
+
+---
+##### THEOREM : SECOND INCOMPLETENESS THEOREM - (COURSE NOTES, PAGE 119)
+#THEOREM34
+
+**THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic. If $\Pi$ is consistent, then $\Pi$ cannot prove the statement "$\Pi$ is consistent".
+
+**PROOF**: Let $D$ and $\varphi = \text{“}D(\langle D\rangle)\neq\infty\text{”}$ be defined as in the proof of the first incompleteness theorem. The claim of that proof — if $\varphi$ or $\neg\varphi$ is provable then $\Pi$ is inconsistent — can be formalized inside $\Pi$, since $\Pi$ contains arithmetic.
+
+Assume, for contradiction, that "$\Pi$ is consistent" is provable, by a proof $\pi$. Combining $\pi$ with the formalized claim yields a proof of the statement "neither $\varphi$ nor $\neg\varphi$ is provable in $\Pi$".
+
+But by construction of $D$, the fact that $\neg\varphi$ is **not** provable means that $D(\langle D\rangle)$ never halts, which is precisely the statement $\neg\varphi$: so the same proof is also a proof of $\neg\varphi$. This contradicts the unprovability just derived. Therefore "$\Pi$ is consistent" is not provable in $\Pi$.
+
+**NOTE**: this is the sketch given in the course; a fully rigorous treatment requires the derivability conditions.
+
+---
+##### COROLLARY : CONSISTENCY, COMPLETENESS AND SELF-CONSISTENCY - (COURSE NOTES, PAGE 119)
+#COROLLARY7
+
+**THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic. If $\Pi$ is consistent, then $\Pi$ is not complete and cannot prove its own consistency.
+
+**PROOF**: The first part is the first incompleteness theorem, the second part is the second incompleteness theorem. In particular, for **ZFC** and for **Peano arithmetic** we can only assume consistency from the outside, and by the first theorem they must be incomplete.
+
+---

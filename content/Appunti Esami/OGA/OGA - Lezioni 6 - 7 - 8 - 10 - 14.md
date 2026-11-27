@@ -48,25 +48,25 @@
 30. [[OGA - Lezioni 6-7-8-10#30. Glossario della lezione 10|Glossario della lezione 10]]
 
 ### Parte V — Lezione 14: il Business Plan
-31. [[OGA - Lezioni 6-7-8-10#31. Il Business Plan cos'è e a cosa serve|Il Business Plan: cos'è e a cosa serve]]
-32. [[OGA - Lezioni 6-7-8-10#32. Le 12 sezioni del Business Plan|Le 12 sezioni del Business Plan]]
-33. [[OGA - Lezioni 6-7-8-10#33. Executive Summary|Executive Summary]]
-34. [[OGA - Lezioni 6-7-8-10#34. Il mercato di riferimento TAM SAM e SOM|Il mercato di riferimento: TAM, SAM e SOM]]
-35. [[OGA - Lezioni 6-7-8-10#35. Il problema|Il problema]]
-36. [[OGA - Lezioni 6-7-8-10#36. La soluzione|La soluzione]]
-37. [[OGA - Lezioni 6-7-8-10#37. La USP e la value proposition|La USP e la value proposition]]
-38. [[OGA - Lezioni 6-7-8-10#38. I competitor e i vantaggi competitivi|I competitor e i vantaggi competitivi]]
-39. [[OGA - Lezioni 6-7-8-10#39. La SWOT analysis|La SWOT analysis]]
-40. [[OGA - Lezioni 6-7-8-10#40. Business model strategia di marketing e vendite|Business model, strategia di marketing e vendite]]
-41. [[OGA - Lezioni 6-7-8-10#41. La roadmap|La roadmap]]
-42. [[OGA - Lezioni 6-7-8-10#42. Il team|Il team]]
-43. [[OGA - Lezioni 6-7-8-10#43. Il piano economico-finanziario|Il piano economico-finanziario]]
-44. [[OGA - Lezioni 6-7-8-10#44. La richiesta e l'utilizzo dei fondi|La richiesta e l'utilizzo dei fondi]]
-45. [[OGA - Lezioni 6-7-8-10#45. Il dossier completo|Il dossier completo]]
-46. [[OGA - Lezioni 6-7-8-10#46. La Sequoia Pitch Deck Guide|La Sequoia Pitch Deck Guide]]
-47. [[OGA - Lezioni 6-7-8-10#47. Il template Y Combinator|Il template Y Combinator]]
-48. [[OGA - Lezioni 6-7-8-10#48. Sequoia vs Y Combinator|Sequoia vs Y Combinator]]
-49. [[OGA - Lezioni 6-7-8-10#49. Glossario della lezione 14|Glossario della lezione 14]]
+31. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#31. Il Business Plan cos'è e a cosa serve|Il Business Plan: cos'è e a cosa serve]]
+32. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#32. Le 12 sezioni del Business Plan|Le 12 sezioni del Business Plan]]
+33. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#33. Executive Summary|Executive Summary]]
+34. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#34. Il mercato di riferimento TAM, SAM e SOM|Il mercato di riferimento: TAM, SAM e SOM]]
+35. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#35. Il problema|Il problema]]
+36. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#36. La soluzione|La soluzione]]
+37. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#37. La USP e la value proposition|La USP e la value proposition]]
+38. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#38. I competitor e i vantaggi competitivi|I competitor e i vantaggi competitivi]]
+39. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#39. La SWOT analysis|La SWOT analysis]]
+40. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#40. Business model, strategia di marketing e vendite|Business model, strategia di marketing e vendite]]
+41. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#41. La roadmap|La roadmap]]
+42. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#42. Il team|Il team]]
+43. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#43. Il piano economico-finanziario|Il piano economico-finanziario]]
+44. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#44. La richiesta e l'utilizzo dei fondi|La richiesta e l'utilizzo dei fondi]]
+45. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#45. Il dossier completo|Il dossier completo]]
+46. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#46. La Sequoia Pitch Deck Guide|La Sequoia Pitch Deck Guide]]
+47. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#47. Il template Y Combinator|Il template Y Combinator]]
+48. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#48. Sequoia vs Y Combinator|Sequoia vs Y Combinator]]
+49. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#49. Glossario della lezione 14|Glossario della lezione 14]]
 
 ---
 
@@ -1134,9 +1134,15 @@ La sezione esplicita **a quale mercato** si rivolge l'azienda con il suo prodott
 Il mercato si scompone in **tre cerchi concentrici**, dal più grande al più piccolo:
 
 ```mermaid
-graph TD
-    TAM["TAM — Total Addressable Market<br/>la domanda TOTALE di un<br/>determinato prodotto o servizio"] --> SAM["SAM — Served Addressable Market<br/>il mercato potenzialmente disponibile<br/>per la nostra offerta"]
-    SAM --> SOM["SOM — Serviceable & Obtainable Market<br/>il mercato che l'azienda<br/>può realisticamente raggiungere"]
+flowchart TD
+    subgraph TAM["TAM"]
+        subgraph SAM["SAM"]
+            SOM(("SOM"))
+        end
+    end
+    style TAM fill:#8ce8c9,stroke:#0b6b52,stroke-width:2px,color:#0b3d2e,font-size:18px
+    style SAM fill:#1a9e79,stroke:#0b6b52,stroke-width:2px,color:#ffffff,font-size:16px
+    style SOM fill:#075c46,stroke:#075c46,color:#ffffff,font-size:14px
 ```
 
 | Sigla | Nome | Cosa misura | Come si stima |
@@ -1388,7 +1394,7 @@ graph TD
 - **The team** — perché il team è **particolarmente adatto** al problema: si parla dei **founder** (*"Nobody cares about your advisors"*).
 - **The Ask** — quanti soldi servono e **che cosa permettono di ottenere**; se si riesce a dire dove sarete **tra un anno** (pronti per il **Series A**), è un punto di forza.
 
-Fonte: `https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck`
+Fonte: https://www.ycombinator.com/library/2u-how-to-build-your-seed-round-pitch-deck
 
 ---
 

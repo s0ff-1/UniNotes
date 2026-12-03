@@ -240,7 +240,7 @@ The bridge to computability is that a system able to contain arithmetic can **de
 > 10. If $\pi$ proves “$M(\langle M\rangle) \neq \infty$”, enter a **voluntary loop**.
 > 11. If $\pi$ proves “$M(\langle M\rangle) = \infty$”, **halt**.”
 >
-> If “$D(\langle D\rangle) = \infty$” were provable, $D$ would halt, and the lemma would give a proof of “$D(\langle D\rangle) \neq \infty$”. If “$D(\langle D\rangle) \neq \infty$” were provable, $D$ would loop, and the (syntactic) loop would give a proof of “$D(\langle D\rangle) = \infty$”. In both cases $\Pi$ would be inconsistent, so by consistency neither statement is provable: the statement is **independent** and $\Pi$ is incomplete.
+>If “$D(\langle D\rangle) = \infty$” were provable, $D$ would halt, and the lemma would give a proof of “$D(\langle D\rangle) \neq \infty$”. If “$D(\langle D\rangle) \neq \infty$” were provable, $D$ would loop, and the (syntactic) loop would give a proof of “$D(\langle D\rangle) = \infty$”. In both cases $\Pi$ would be inconsistent, so by consistency neither statement is provable. Since $D$ then never finds a proof, it loops forever: **“$D(\langle D\rangle) = \infty$” is true but unprovable**, and this is the independent statement.
 
 **DIAGONAL MACHINE**:
 
@@ -261,10 +261,12 @@ graph TD
 > [!info] THEOREM: SECOND INCOMPLETENESS THEOREM.
 > If $\Pi$ is a proof system powerful enough to contain arithmetic and $\Pi$ is consistent, then $\Pi$ cannot prove the statement "$\Pi$ is consistent".
 >
-> **Proof idea:** formalize inside $\Pi$ the claim of the previous theorem ("if one of the two statements is provable, then $\Pi$ is inconsistent"). Assuming a proof of the consistency of $\Pi$, that formalized claim yields a proof that **neither** statement is provable. But by construction of $D$, "$\neg\varphi$ is not provable" certifies that $D(\langle D\rangle)$ runs forever — that is, it is a proof of $\neg\varphi$ itself. This contradicts the unprovability just established.
+> **Proof idea:** assume consistency. The argument of the first theorem then gives
+> $$\text{“}\Pi \text{ is consistent”} \implies \text{“}D(\langle D\rangle) = \infty\text{”,}$$
+> and this implication is itself **provable inside** $\Pi$, because $\Pi$ can formalize the diagonal construction. If $\Pi$ also proved its own consistency, modus ponens would give a proof of “$D(\langle D\rangle) = \infty$” — which the first theorem shows to be unprovable. Hence “$\Pi$ is consistent” is not provable in $\Pi$.
 
-> [!warning] SKETCH:
-> The argument above is the one given in the course; the fully rigorous version requires the system to satisfy the **derivability conditions** (the proof predicate must itself be formalizable). The lecture announces the theorem but does not prove it; we will refine this part with the professor's notes.
+> [!warning] FORMALIZATION:
+> The delicate step is that the implication above is provable inside $\Pi$ (the proof predicate must itself be formalizable). This is the content of the **derivability conditions**; the lecture uses this step explicitly but does not dwell on it.
 
 > [!info] COROLLARY:
 > If $\Pi$ is powerful enough to contain arithmetic and consistent, then $\Pi$ is **incomplete** and cannot prove **its own consistency**. This applies both to **ZFC** and to **Peano arithmetic**: we can only assume their consistency from the outside, and they must leave some true statements unprovable.

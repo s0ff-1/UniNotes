@@ -188,7 +188,7 @@ $$D = \text{“On input } \langle M\rangle:$$
 - Suppose “$D(\langle D\rangle) = \infty$” is provable. Then $D$ finds such a proof and, by step 4, **halts** on input $\langle D\rangle$. Its execution trace is finite, so by Lemma 6 there is a proof of “$D(\langle D\rangle) \neq \infty$”. Hence both statements are provable.
 - Suppose “$D(\langle D\rangle) \neq \infty$” is provable. Then $D$ finds such a proof and, by step 3, **loops forever** on input $\langle D\rangle$. This is a voluntary loop, so by Lemma 6 there is a proof of “$D(\langle D\rangle) = \infty$”. Again both statements are provable.
 
-Assume now that $\Pi$ is consistent. By the contrapositive of the claim, neither “$D(\langle D\rangle) \neq \infty$” nor “$D(\langle D\rangle) = \infty$” is provable in $\Pi$: the statement is **independent**. Hence $\Pi$ is incomplete.
+Assume now that $\Pi$ is consistent. By the contrapositive of the claim, neither “$D(\langle D\rangle) \neq \infty$” nor “$D(\langle D\rangle) = \infty$” is provable in $\Pi$. In particular, on input $\langle D\rangle$ the machine $D$ never finds a proof and therefore loops forever, so **“$D(\langle D\rangle) = \infty$” is true**, and it is the independent statement. Hence $\Pi$ is incomplete.
 
 ---
 ##### THEOREM : SECOND INCOMPLETENESS THEOREM - (COURSE NOTES, PAGE 119)
@@ -196,13 +196,17 @@ Assume now that $\Pi$ is consistent. By the contrapositive of the claim, neither
 
 **THESIS**: Let $\Pi$ be a proof system powerful enough to contain arithmetic. If $\Pi$ is consistent, then $\Pi$ cannot prove the statement "$\Pi$ is consistent".
 
-**PROOF**: Let $D$ and $\varphi = \text{“}D(\langle D\rangle)\neq\infty\text{”}$ be defined as in the proof of the first incompleteness theorem. The claim of that proof — if $\varphi$ or $\neg\varphi$ is provable then $\Pi$ is inconsistent — can be formalized inside $\Pi$, since $\Pi$ contains arithmetic.
+**PROOF**: Let $D$ be the diagonal machine of the first incompleteness theorem and let
+$$\psi = \text{“}D(\langle D\rangle) = \infty\text{”.}$$
+Assuming that $\Pi$ is consistent, the argument of the first theorem establishes:
+1. $\psi$ is **true**: $D$ never finds a proof and loops forever;
+2. neither $\psi$ nor $\neg\psi$ is provable in $\Pi$.
 
-Assume, for contradiction, that "$\Pi$ is consistent" is provable, by a proof $\pi$. Combining $\pi$ with the formalized claim yields a proof of the statement "neither $\varphi$ nor $\neg\varphi$ is provable in $\Pi$".
+Since $\Pi$ contains arithmetic, the implication
+$$\text{“}\Pi \text{ is consistent”} \implies \psi$$
+is itself **provable in** $\Pi$: it is the formalization of point 1. Suppose now, for contradiction, that "$\Pi$ is consistent" is provable in $\Pi$. Then by modus ponens $\psi$ would be provable in $\Pi$, contradicting point 2. Therefore "$\Pi$ is consistent" is not provable in $\Pi$.
 
-But by construction of $D$, the fact that $\neg\varphi$ is **not** provable means that $D(\langle D\rangle)$ never halts, which is precisely the statement $\neg\varphi$: so the same proof is also a proof of $\neg\varphi$. This contradicts the unprovability just derived. Therefore "$\Pi$ is consistent" is not provable in $\Pi$.
-
-**NOTE**: this is the sketch given in the course; a fully rigorous treatment requires the derivability conditions.
+**NOTE**: the step that must be justified is the formalization of the implication inside $\Pi$ (the derivability conditions).
 
 ---
 ##### COROLLARY : CONSISTENCY, COMPLETENESS AND SELF-CONSISTENCY - (COURSE NOTES, PAGE 119)

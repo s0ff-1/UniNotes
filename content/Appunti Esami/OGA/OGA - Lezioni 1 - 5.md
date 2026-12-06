@@ -4,7 +4,6 @@
 > Documento didattico: spiegazioni semplici + schemi e grafici (diagrammi Mermaid).
 
 ---
-
 ## Indice
 
 1. [Introduzione: di cosa parla il corso](#1-introduzione-di-cosa-parla-il-corso)
@@ -16,7 +15,6 @@
 7. [Glossario delle parole chiave](#7-glossario-delle-parole-chiave)
 
 ---
-
 ## 1. Introduzione: di cosa parla il corso
 
 *(Lezione 1)*
@@ -185,7 +183,7 @@ graph TD
 - **Grado di apertura** = scelta volontaria dell'**organo di governo** su *come* usare quella
   capacità.
 
-### 2.7 L'impresa come sistema aperto
+### 2.7 L'impresa come sistema parzialmente aperto
 
 L'impresa riceve **input** dall'ambiente, **aggiunge valore** con un processo di trasformazione
 e restituisce **output**.

@@ -59,12 +59,12 @@ graph TD
     P --> I["INVESTIMENTI<br/>necessari al progetto"]
 ```
 
-| Grandezza | Come si stima |
-|---|---|
-| **Ricavi** | quantità vendute × prezzo unitario (ARPU per utente, prezzo per prodotto) |
-| **Costi variabili** | quantità prodotta/venduta × costo unitario |
-| **Costi fissi** | piano del personale, canoni, spese generali, consulenze, marketing |
-| **Investimenti** | hardware, software, licenze, sviluppo sperimentale, pre-serie |
+| Grandezza           | Come si stima                                                             |
+| ------------------- | ------------------------------------------------------------------------- |
+| **Ricavi**          | quantità vendute × prezzo unitario (ARPU per utente, prezzo per prodotto) |
+| **Costi variabili** | quantità prodotta/venduta × costo unitario                                |
+| **Costi fissi**     | piano del personale, canoni, spese generali, consulenze, marketing        |
+| **Investimenti**    | hardware, software, licenze, sviluppo sperimentale, pre-serie             |
 
 > [!warning] Le ipotesi vengono prima dei numeri
 > Devono essere **ben chiare le ipotesi alla base delle proiezioni**: quante unità si vendono, a che prezzo, con quali costi. Un numero senza l'ipotesi che lo genera non è verificabile, e l'investitore lo smonta in trenta secondi.

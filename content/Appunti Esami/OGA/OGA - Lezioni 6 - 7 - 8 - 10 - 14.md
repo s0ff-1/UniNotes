@@ -8,44 +8,44 @@
 ## Indice
 
 ### Parte I — Lezione 6: dal bilancio alla start-up
-1. [[OGA - Lezioni 6-7-8-10#1. Un esempio reale di bilancio AST SpA 2025|Un esempio reale di bilancio: AST SpA 2025]]
-2. [[OGA - Lezioni 6-7-8-10#2. Che cos'è una start-up|Che cos'è una start-up]]
-3. [[OGA - Lezioni 6-7-8-10#3. Start-up e impresa le differenze|Start-up e impresa: le differenze]]
-4. [[OGA - Lezioni 6-7-8-10#4. La crescita "hockey stick"|La crescita "hockey stick"]]
-5. [[OGA - Lezioni 6-7-8-10#5. I quattro stadi della crescita|I quattro stadi della crescita]]
-6. [[OGA - Lezioni 6-7-8-10#6. Esempi reali|Esempi reali]]
-7. [[OGA - Lezioni 6-7-8-10#7. La start-up in Italia|La start-up in Italia]]
-8. [[OGA - Lezioni 6-7-8-10#8. Glossario della lezione 6|Glossario della lezione 6]]
+1. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#1. Un esempio reale di bilancio AST SpA 2025|Un esempio reale di bilancio: AST SpA 2025]]
+2. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#2. Che cos'è una start-up|Che cos'è una start-up]]
+3. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#3. Start-up e impresa le differenze|Start-up e impresa: le differenze]]
+4. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#4. La crescita "hockey stick"|La crescita "hockey stick"]]
+5. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#5. I quattro stadi della crescita|I quattro stadi della crescita]]
+6. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#6. Esempi reali|Esempi reali]]
+7. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#7. La start-up in Italia|La start-up in Italia]]
+8. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#8. Glossario della lezione 6|Glossario della lezione 6]]
 
 ### Parte II — Lezione 7: dall'idea al modello di business
-9. [[OGA - Lezioni 6-7-8-10#9. L'idea di business le tre fasi|L'idea di business: le tre fasi]]
-10. [[OGA - Lezioni 6-7-8-10#10. La mappa dei trend|La mappa dei trend]]
-11. [[OGA - Lezioni 6-7-8-10#11. Pensiero creativo, pensiero critico e brainstorming|Pensiero creativo, pensiero critico e brainstorming]]
-12. [[OGA - Lezioni 6-7-8-10#12. Dal Business Model Canvas al modello di business|Dal Business Model Canvas al modello di business]]
-13. [[OGA - Lezioni 6-7-8-10#13. Il business model e le 4 caratteristiche|Il business model e le 4 caratteristiche]]
-14. [[OGA - Lezioni 6-7-8-10#14. Business model vs business plan|Business model vs business plan]]
+9. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#9. L'idea di business le tre fasi|L'idea di business: le tre fasi]]
+10. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#10. La mappa dei trend|La mappa dei trend]]
+11. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#11. Pensiero creativo, pensiero critico e brainstorming|Pensiero creativo, pensiero critico e brainstorming]]
+12. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#12. Dal Business Model Canvas al modello di business|Dal Business Model Canvas al modello di business]]
+13. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#13. Il business model e le 4 caratteristiche|Il business model e le 4 caratteristiche]]
+14. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#14. Business model vs business plan|Business model vs business plan]]
 
 ### Parte III — Lezione 8: i 12 business model
-15. [[OGA - Lezioni 6-7-8-10#15. Panoramica dei 12 modelli|Panoramica dei 12 modelli]]
-16. [[OGA - Lezioni 6-7-8-10#16. I modelli in dettaglio|I modelli in dettaglio]]
-17. [[OGA - Lezioni 6-7-8-10#17. Schema di sintesi|Schema di sintesi]]
+15. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#15. Panoramica dei 12 modelli|Panoramica dei 12 modelli]]
+16. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#16. I modelli in dettaglio|I modelli in dettaglio]]
+17. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#17. Schema di sintesi|Schema di sintesi]]
 
 ### Glossario
-18. [[OGA - Lezioni 6-7-8-10#18. Glossario delle lezioni 7-8|Glossario delle lezioni 7-8]]
+18. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#18. Glossario delle lezioni 7-8|Glossario delle lezioni 7-8]]
 
 ### Parte IV — Lezione 10: il Business Model Canvas
-19. [[OGA - Lezioni 6-7-8-10#19. Il Business Model Canvas le 4 aree e i 9 blocchi|Il Business Model Canvas: le 4 aree e i 9 blocchi]]
-20. [[OGA - Lezioni 6-7-8-10#20. Segmenti di clientela|Segmenti di clientela]]
-21. [[OGA - Lezioni 6-7-8-10#21. Proposta di valore|Proposta di valore]]
-22. [[OGA - Lezioni 6-7-8-10#22. Canali|Canali]]
-23. [[OGA - Lezioni 6-7-8-10#23. Relazioni con i clienti|Relazioni con i clienti]]
-24. [[OGA - Lezioni 6-7-8-10#24. Flussi di ricavi|Flussi di ricavi]]
-25. [[OGA - Lezioni 6-7-8-10#25. Risorse chiave|Risorse chiave]]
-26. [[OGA - Lezioni 6-7-8-10#26. Attività chiave|Attività chiave]]
-27. [[OGA - Lezioni 6-7-8-10#27. Partner chiave|Partner chiave]]
-28. [[OGA - Lezioni 6-7-8-10#28. Struttura dei costi|Struttura dei costi]]
-29. [[OGA - Lezioni 6-7-8-10#29. Esempi completi Google e Airbnb|Esempi completi: Google e Airbnb]]
-30. [[OGA - Lezioni 6-7-8-10#30. Glossario della lezione 10|Glossario della lezione 10]]
+19. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#19. Il Business Model Canvas le 4 aree e i 9 blocchi|Il Business Model Canvas: le 4 aree e i 9 blocchi]]
+20. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#20. Segmenti di clientela|Segmenti di clientela]]
+21. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#21. Proposta di valore|Proposta di valore]]
+22. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#22. Canali|Canali]]
+23. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#23. Relazioni con i clienti|Relazioni con i clienti]]
+24. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#24. Flussi di ricavi|Flussi di ricavi]]
+25. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#25. Risorse chiave|Risorse chiave]]
+26. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#26. Attività chiave|Attività chiave]]
+27. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#27. Partner chiave|Partner chiave]]
+28. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#28. Struttura dei costi|Struttura dei costi]]
+29. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#29. Esempi completi Google e Airbnb|Esempi completi: Google e Airbnb]]
+30. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#30. Glossario della lezione 10|Glossario della lezione 10]]
 
 ### Parte V — Lezione 14: il Business Plan
 31. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#31. Il Business Plan cos'è e a cosa serve|Il Business Plan: cos'è e a cosa serve]]
@@ -371,8 +371,6 @@ graph LR
 
 ---
 
----
-
 # PARTE II — LEZIONE 7: DALL'IDEA AL MODELLO DI BUSINESS
 
 *Lezione n. 7 — 20/10/2026*
@@ -677,8 +675,6 @@ graph TD
 
 ---
 
----
-
 # PARTE IV — LEZIONE 10: IL BUSINESS MODEL CANVAS
 
 *Lezione n. 10 — 10/11/2026*
@@ -708,17 +704,18 @@ graph TD
 
 > **Il modello di business è il progetto della strategia** da implementare attraverso strutture organizzative, processi e sistemi.
 
-| # | Blocco | Domanda chiave |
-|---|---|---|
-| 1 | **Segmenti di clientela** | Per chi creiamo valore? |
-| 2 | **Proposta di valore** | Che valore offriamo? |
-| 3 | **Canali** | Come raggiungiamo i clienti? |
-| 4 | **Relazioni con i clienti** | Che relazione vogliamo? |
-| 5 | **Flussi di ricavi** | Per cosa pagano i clienti? |
-| 6 | **Risorse chiave** | Di cosa abbiamo bisogno? |
-| 7 | **Attività chiave** | Cosa dobbiamo fare? |
-| 8 | **Partner chiave** | Chi ci aiuta? |
-| 9 | **Struttura dei costi** | Quanto costa? |
+| #   | Blocco                      | Domanda chiave               |
+| --- | --------------------------- | ---------------------------- |
+| 1   | **Segmenti di clientela**   | Per chi creiamo valore?      |
+| 2   | **Proposta di valore**      | Che valore offriamo?         |
+| 3   | **Canali**                  | Come raggiungiamo i clienti? |
+| 4   | **Relazioni con i clienti** | Che relazione vogliamo?      |
+| 5   | **Flussi di ricavi**        | Per cosa pagano i clienti?   |
+| 6   | **Risorse chiave**          | Di cosa abbiamo bisogno?     |
+| 7   | **Attività chiave**         | Cosa dobbiamo fare?          |
+| 8   | **Partner chiave**          | Chi ci aiuta?                |
+| 9   | **Struttura dei costi**     | Quanto costa?                |
+|     |                             |                              |
 
 ---
 
@@ -1151,9 +1148,6 @@ flowchart TD
 | **SAM** | Served Addressable Market | Il mercato **potenzialmente disponibile** per noi | **Bottom up**: dai clienti raggiungibili ai ricavi |
 | **SOM** | Serviceable & Obtainable Market | Il mercato **realisticamente ottenibile** | La quota conquistabile nel breve periodo |
 
-> [!info] Attenzione al refuso
-> La slide riporta "*Servicealble* & Obtainable Market": la forma corretta è **Serviceable & Obtainable Market**.
-
 ---
 
 ## 35. Il problema
@@ -1192,7 +1186,7 @@ La **USP — Unique Selling Proposition** è una delle sezioni **più importanti
 
 È necessario **dimostrare che la soluzione migliora la vita dei clienti** ed evidenziare chiaramente che cosa rende l'azienda **così speciale**, che cosa la fa **funzionare**, quali sono le sue **intuizioni**.
 
-La base di partenza è la **value proposition** del Business Model Canvas (cfr. [[OGA - Lezioni 6-7-8-10#21. Proposta di valore|Proposta di valore]]).
+La base di partenza è la **value proposition** del Business Model Canvas (cfr. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#21. Proposta di valore|Proposta di valore]]).
 
 > [!example] Tre domande per scriverla
 > 1. **Perché siamo unici?** → che cosa offriamo che gli altri non offrono.
@@ -1238,7 +1232,7 @@ La **SWOT analysis** incrocia i fattori **interni** ed **esterni** all'azienda s
 
 Questa sezione risponde a due domande: **quale business model utilizzate** e **a chi vi rivolgete**.
 
-I **12 business model** sono quelli della lezione 8 (cfr. [[OGA - Lezioni 6-7-8-10#15. Panoramica dei 12 modelli|Panoramica dei 12 modelli]]): transazionale, marketplace, SaaS, freemium, pay as you go, noleggio, franchising, broker, community, affiliazione, inserzioni, donazione.
+I **12 business model** sono quelli della lezione 8 (cfr. [[OGA - Lezioni 6 - 7 - 8 - 10 - 14#15. Panoramica dei 12 modelli|Panoramica dei 12 modelli]]): transazionale, marketplace, SaaS, freemium, pay as you go, noleggio, franchising, broker, community, affiliazione, inserzioni, donazione.
 
 **A chi ci si rivolge:**
 

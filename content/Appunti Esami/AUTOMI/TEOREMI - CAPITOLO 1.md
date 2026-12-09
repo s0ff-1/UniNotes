@@ -1,87 +1,133 @@
+___
 
 ##### THEOREM 1.25 : CLOSURE OF THE UNION OPERATION - (PAGE 45)
 #THEOREM1
 
-**THESIS**: The class of regular languages is closed under the union operation. In other words , if $A_1$ and $A_2$ are regular languages so is the union $A_1 \cup A_2$.
+**THESIS**: The class of regular languages is closed under union: if $A_1,A_2$ are regular, so is $A_1\cup A_2$.
 
-**PROOF IDEA**: We know that $A_1$ and $A_2$ are regular, so for each one there is a machine. We will call the machines as $M_1$ and $M_2$. To demonstrate the theorem we will proceed with a **Proof by Construction** creating a new machine $M$ capable of recognize the union $A_1 \cup A_2$.
+**PROOF IDEA**: Simulate $M_1$ and $M_2$ at the same time; a state of the new machine is a **pair** of states.
 
-This machine works simulating both $M_1$ and $M_2$ at the same time so that it needs to read the input string one time only from the beginning to the end.
-Obviously that bring up a question like "How will the machine keep track of both if we have limited memory?" and the response to that is in the states, because the machine will only need two remember the last two  states to know at what point they are. Therefore, the set of $M_1$ and $M_2$ states will be obtained from the **Cartesian Product** of the two.
+**PROOF**:
+Let $M_1=(Q_1,\Sigma,\delta_1,q_1,F_1)$ and $M_2=(Q_2,\Sigma,\delta_2,q_2,F_2)$ be DFAs recognizing $A_1$ and $A_2$. Construct $M=(Q,\Sigma,\delta,q_0,F)$:
+1. $Q=Q_1\times Q_2$.
+2. $\delta((r_1,r_2),a)=(\delta_1(r_1,a),\delta_2(r_2,a))$.
+3. $q_0=(q_1,q_2)$.
+4. $F=\{(r_1,r_2)\mid r_1\in F_1 \ \lor\ r_2\in F_2\}=(F_1\times Q_2)\cup(Q_1\times F_2)$.
 
-The machine $M$ will ultimately accept the input if at least one of the two simulated machines ($M_1$ or $M_2$) ends its run in an accepting state.
-
-**PROOF**: 
-Let $M_1$ recognize $A_1$, where $M_1$ = ($Q_1, \Sigma_1, \delta_1, q_1, F_1$), and 
-$M_2$ recognize $A_2$, where $M_2$ = ($Q_2, \Sigma_2, \delta_2, q_2, F_2$).
-
-Construct $M$ = ($Q, \Sigma, \delta, q_0, F$).
-
-1. $Q = \{(r_1,r_2) \mid r_1 \in Q_1 \land r_2 \in Q_2\}$, 
-   This set is the Cartesian Product $Q_1 \times Q_2$.
-2. $\Sigma$ the alphabet, we assume for simplicity that it is the same for both machines. 
-   In case it isn't we would simply write $\Sigma = \Sigma_1 \cup \Sigma_2$ .
-3. $\delta$ is defined as: 
-   $\forall (r_1,r_2) \in Q \text{ and each a} \in \Sigma$, let $\delta((r_1,r_2),a) = (\delta_1(r_1,a),\delta_2(r_2,q)).$
-   It combines the two states into one and returns the next.
-4. $q_0$ is the pair $(q_1,q_2)$.
-5. $F$ is the set of pair in which either member is an accept state. Can be write as:
-   $F = \{(r_1,_2)\mid r_1 \in F_1 \lor r_2 \in F_2\} \lor F = (F_1 \times Q_2) \cup (F_2 \times Q_1)$.
-
-This concludes the construction.
+**Correctness.** By induction on $|w|$,
+$$\hat\delta((q_1,q_2),w)=\bigl(\hat\delta_1(q_1,w),\hat\delta_2(q_2,w)\bigr).$$
+Therefore
+$$w\in L(M)\iff \hat\delta((q_1,q_2),w)\in F\iff \hat\delta_1(q_1,w)\in F_1 \ \lor\ \hat\delta_2(q_2,w)\in F_2\iff w\in A_1\cup A_2.$$
+Hence $L(M)=A_1\cup A_2$. $\blacksquare$
 
 ---
 
 ##### THEOREM 1.26 : CLOSURE OF THE CONCATENATION - (PAGE 47)
 #THEOREM2
 
-**THESIS**: The class of regular languages is closed under the concatenation operation. In other words , if $A_1$ and $A_2$ are regular languages so is the union $A_1 \circ A_2$.
+**THESIS**: The class of regular languages is closed under concatenation: if $A_1,A_2$ are regular, so is $A_1\circ A_2$.
 
-**PROOF IDEA**: If we tried to demonstrate this following the path opened by the union one we would get in front of an enormous obstacle. The machine $M$ would have to accept the input string broken in two parts (the first accepted by $M_1$ and the second by $M_2$), but $M$ couldn't have any ideas in advance about where the first one ends and the second one begins.
+**PROOF IDEA**: A DFA cannot guess where the first string ends; nondeterminism solves this. From every accept state of $N_1$ add an $\varepsilon$-arrow into the start state of $N_2$; the accept states are those of $N_2$.
 
-So to resolve this problem the theory introduces to us the **nondeterminism**.
+**PROOF**: Let $N_1=(Q_1,\Sigma,\delta_1,q_1,F_1)$ and $N_2=(Q_2,\Sigma,\delta_2,q_2,F_2)$ recognize $A_1$ and $A_2$, with $Q_1\cap Q_2=\emptyset$. Construct $N=(Q,\Sigma,\delta,q_1,F_2)$:
+1. $Q=Q_1\cup Q_2$.
+2. The start state is $q_1$.
+3. The accept states are those of $N_2$.
+4. For $q\in Q$ and $a\in\Sigma_\varepsilon$,
+$$\delta(q,a)=
+\begin{cases}
+\delta_1(q,a) & q\in Q_1\setminus F_1,\\
+\delta_1(q,a) & q\in F_1,\ a\neq\varepsilon,\\
+\delta_1(q,\varepsilon)\cup\{q_2\} & q\in F_1,\ a=\varepsilon,\\
+\delta_2(q,a) & q\in Q_2.
+\end{cases}$$
+
+**Correctness.** If $w=xy$ with $x\in A_1$, $y\in A_2$, $N$ reads $x$ inside $N_1$, reaches $F_1$, follows the $\varepsilon$-arrow to $q_2$ and reads $y$ inside $N_2$, ending in $F_2$. Conversely, every accepting run crosses from $Q_1$ to $Q_2$ only through the new $\varepsilon$-arrows (and must end in $Q_2$, since $F=F_2$); splitting $w$ at the first such crossing gives $w=xy$ with $x$ accepted by $N_1$ and $y$ by $N_2$. Hence $L(N)=A_1\circ A_2$. $\blacksquare$
+
 
 ---
-
 ##### THEOREM 1.39 : EQUIVALENCE OF NFAs AND DFAs - (PAGE 55)
 #THEOREM3
 
 **THESIS**: Every NFA has an **equivalent** DFA.
 
-**PROOF IDEA**: The key idea is to convert the NFA into an equivalent DFA that simulates the NFA.
-Having that the NFA has k states, the DFA must remember in which subset of this states the NFA could be in a given moment and because of that the DFA will have $2^k$ states.
+**PROOF IDEA**: The DFA simulates the NFA and, in each of its states, remembers the **set of states** in which the NFA could be after reading the input so far. Since $Q$ has $k$ states, the DFA has at most $2^k$ states.
 
-**PROOF**: 
-Let $N$ = ($Q, \Sigma, \delta, q_0, F$) be the NFA recognizing some language $A$,
-we construct a DFA M = ($Q', \Sigma, \delta', q'_0, F'$) recognizing $A$.
+**PROOF**:
+Let $N=(Q,\Sigma,\delta,q_0,F)$ be the NFA recognizing a language $A$, with $\delta: Q\times\Sigma_\varepsilon\to\mathcal{P}(Q)$. We construct a DFA $M=(Q',\Sigma,\delta',q'_0,F')$ recognizing $A$.
 
-To get going with the construction at first  we consider the easier case where N has no $\varepsilon$ arrows.
+**Case 1 — $N$ has no $\varepsilon$-arrows.**
+1. $Q'=\mathcal{P}(Q)$: every state of $M$ is a set of states of $N$.
+2. $q'_0=\{q_0\}$.
+3. $F'=\{R\in Q' \mid R\cap F\neq\emptyset\}$.
+4. For $R\in Q'$ and $a\in\Sigma$,
+$$\delta'(R,a)=\bigcup_{r\in R}\delta(r,a).$$
 
-1. $Q = \mathcal{P}(Q)$, every state of $M$ is a set of states of $N$.
-2. For $R \in Q' \text { and } a \in \Sigma, \text{ let } \delta'(R,a) = \{q \in Q  \mid q \in \delta (r,a) \text{ for some } r \in R\}$, if $R$ is a state of $M$, it is also a set of states of $N$. When $M$ reads the symbol $a$ in states $R$ it shows where $a$ takes each state in $R$.
-   We can also write it like: $\delta'(R,a) = \bigcup_{r \in R} \ \delta (r,a)$.
-3. $q'_0 = \{q_0\}$, $M$ starts in the corresponding collection containing just the start state of $N$.
-4. $F' = \{ R\in Q' \mid R \text{ contains an accept state of } N\}$.
+**Case 2 — $N$ has $\varepsilon$-arrows.**
+For $R\subseteq Q$ define
+$$E(R)=\{\,q\in Q \mid q \text{ can be reached from some } r\in R \text{ by } 0 \text{ or more } \varepsilon\text{-arrows}\,\}.$$
+Then $R\subseteq E(R)$, and only two points change:
+1. $q'_0=E(\{q_0\})$;
+2. for $R\in Q'$ and $a\in\Sigma$,
+$$\delta'(R,a)=\bigcup_{r\in R}E\bigl(\delta(r,a)\bigr).$$
 
-Now we need to consider the **empty arrows** so we introduce new notation.
-For every state $R$ of $M$, we define $E(R)$ the collection of states that can only be reached only following empty arrows. 
+This concludes the construction. $\blacksquare$
 
-Formally we define: 
-$\text{For }R \subseteq Q \text{ let } E(R) = \{q \mid q \text{ can be reached from } R \text{ by traveling from } 0 \text{ or more } \varepsilon \text{ arrows} \}$.
+###### EXAMPLE — FROM AN NFA WITH $\varepsilon$-ARROWS TO ITS DFA
 
-Now we modify the transition function by replacing $\delta (r,a)$ with $E(\delta (r,a))$:
-$\delta'(R,a) = \{q \in Q  \mid q \in E(\delta (r,a)) \text{ for some } r \in R\}$.
+Let $N$ have states $q_1,q_2,q_3$, start $q_1$, $F=\{q_3\}$ and transitions
+$$\varepsilon: q_1\to q_2, \qquad a: q_2\to q_2, \qquad b: q_2\to q_3.$$
 
-Additionally we need to modify the start state with: $q'_0 = E(\{q_0\})$ 
+```mermaid
+graph LR
+    start(( )) --> q1((q1))
+    q1 -->|"ε"| q2((q2))
+    q2 -->|"a"| q2
+    q2 -->|"b"| q3(((q3)))
+
+    style start fill:none,stroke:none
+```
+
+Then $E(\{q_1\})=\{q_1,q_2\}$, so $q'_0=\{q_1,q_2\}$, and $F'=\{R \mid q_3\in R\}$. The transition table of $M$ is:
+
+| $R$ | $a$ | $b$ |
+|---|---|---|
+| $\{q_1,q_2\}$ | $\{q_2\}$ | $\{q_3\}$ |
+| $\{q_2\}$ | $\{q_2\}$ | $\{q_3\}$ |
+| $\{q_3\}$ | $\emptyset$ | $\emptyset$ |
+| $\emptyset$ | $\emptyset$ | $\emptyset$ |
+
+For instance $\delta'(\{q_1,q_2\},b)=E(\delta(q_1,b)\cup\delta(q_2,b))=E(\emptyset\cup\{q_3\})=\{q_3\}$. The reachable states are $\{q_1,q_2\},\{q_2\},\{q_3\},\emptyset$, and $M$ accepts $a^*b$, exactly as $N$.
 
 ---
 
-##### THEOREM 1.45: CLOSURE UNDER UNION - (PAGE 59)
+###### ADDITIONAL — WHY THE CONSTRUCTION WORKS
+
+> [!info] NOT IN THE LECTURE
+> The lecture ends after the construction. This appendix adds the correctness argument and covers Case 1 as the special case $E(R)=R$.
+
+**CLAIM**: For every $w\in\Sigma^*$,
+$$\hat\delta'(q'_0,w)=\{\,q\in Q \mid \text{there is a path in } N \text{ from } q_0 \text{ to } q \text{ labelled } w\,\},$$
+where paths may contain $\varepsilon$-arrows anywhere.
+
+**PROOF (induction on $|w|$)**:
+- *Base* ($w=\varepsilon$): $\hat\delta'(q'_0,\varepsilon)=q'_0=E(\{q_0\})$, exactly the states reachable from $q_0$ by a path labelled $\varepsilon$.
+- *Step* ($w=va$, $a\in\Sigma$):
+$$\hat\delta'(q'_0,va)=\delta'(\hat\delta'(q'_0,v),a)=E\!\left(\bigcup_{r\in\hat\delta'(q'_0,v)}\delta(r,a)\right).$$
+By the induction hypothesis $\hat\delta'(q'_0,v)$ is the set of states reachable after $v$; the sets $\delta(r,a)$ are those reachable after reading $a$; $E$ closes with respect to $\varepsilon$. Hence the result is exactly the set of states reachable by a path labelled $va$. $\square$
+
+**CONCLUSION**:
+$$w\in L(N)\iff \hat\delta'(q'_0,w)\cap F\neq\emptyset\iff \hat\delta'(q'_0,w)\in F'\iff w\in L(M),$$
+therefore $L(M)=L(N)$. $\blacksquare$
+
+---
+
+##### T##### THEOREM 1.45: CLOSURE UNDER UNION - (PAGE 59)
 #THEOREM4
 
 **THESIS**: The class of regular languages is closed under the **union operation**.
 
-**PROOF IDEA**: Instead of proceeding with the Cartesian product we take two NFAs, $N_1$ and $N_2$, and combine them into one new NFA, $N$.
+**PROOF IDEA**: Instead of proceeding with the Cartesian product we take two NFAs, $N_1$ and $N_2$, and combine them into one new NFA, $N$. The new machine starts in a fresh state $q_0$ and uses **nondeterminism** to choose, with an $\varepsilon$-arrow, which of the two machines to simulate.
 
 ```mermaid
 graph LR
@@ -99,33 +145,36 @@ graph LR
 
 **PROOF**:
 Let $N_1 = (Q_1, \Sigma_1, \delta_1, q_1, F_1)$ recognize $A_1$, and
-$N_2 = (Q_2, \Sigma_2, \delta_2, q_2, F_2)$ recognize $A_2$.
+$N_2 = (Q_2, \Sigma_2, \delta_2, q_2, F_2)$ recognize $A_2$. Assume $Q_1\cap Q_2=\emptyset$ (otherwise rename the states) and let $\Sigma=\Sigma_1\cup\Sigma_2$, extending $\delta_1,\delta_2$ so that they return $\emptyset$ on symbols outside their alphabet.
 
-Construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $A_1 \cup A_2$.
+Construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $A_1 \cup A_2$:
 
 1. $Q = \{q_0\} \cup Q_1 \cup Q_2$.
-2. $q_0$ is the start of $N$.
+2. $q_0$ is the start state of $N$.
 3. $F = F_1 \cup F_2$.
-4. Define $\delta$ so that $\forall q\in Q \land \forall a \in \Sigma_{\varepsilon}$, $$
-\delta(q, a) =
+4. For every $q\in Q$ and $a\in\Sigma_\varepsilon$,
+$$\delta(q, a) =
 \begin{cases} 
-\delta_1(q, a) & q \in Q_1 \\ 
-\delta_2(q, a) & q \in Q_2 \\ 
-\{q_1, q_2\} & q = q_0 \text{ and } a = \varepsilon \\ 
-\emptyset & q = q_0 \text{ and } a \neq \varepsilon 
-\end{cases}
-$$
+\delta_1(q, a) & q \in Q_1, \\ 
+\delta_2(q, a) & q \in Q_2, \\ 
+\{q_1, q_2\} & q = q_0 \text{ and } a = \varepsilon, \\ 
+\emptyset & q = q_0 \text{ and } a \neq \varepsilon.
+\end{cases}$$
 
+>[!info] **Correctness.**
+($\supseteq$) If $w\in A_1$, the run that starts with the $\varepsilon$-arrow $q_0\to q_1$ and then follows an accepting run of $N_1$ on $w$ accepts; analogously, if $w\in A_2$ the run that starts with $q_0\to q_2$ accepts. Hence $A_1\cup A_2\subseteq L(N)$.
+($\subseteq$) Every accepting run of $N$ leaves $q_0$ through one of the two $\varepsilon$-arrows, because for $a\neq\varepsilon$ we have $\delta(q_0,a)=\emptyset$. After that move it can never return to $q_0$ nor pass to the other machine, since there are no transitions between $Q_1$ and $Q_2$. Therefore the run is entirely an accepting run of $N_1$ or entirely an accepting run of $N_2$, so $w\in A_1\cup A_2$.
+
+Hence $L(N)=A_1\cup A_2$, and the class of regular languages is closed under union. $\blacksquare$
 
 ---
-
 
 ##### THEOREM 1.47: CLOSURE UNDER CONCATENATION - (PAGE 60)
 #THEOREM5
 
 **THESIS**: The class of regular languages is closed under the **concatenation operation**.
 
-**PROOF IDEA**: For this case we follow what was done for the union but with some exceptions. We assign $N$'s start to be the same as $N_1$ and transform the accept states of $N_1$ adding $\varepsilon$ arrows that nondeterministically allow branching to $N_2$ 
+**PROOF IDEA**: For this case we follow what was done for the union but with some exceptions. We assign $N$'s start to be the same as $N_1$ and transform the accept states of $N_1$ by adding $\varepsilon$-arrows that nondeterministically allow branching to $N_2$.
 
 ```mermaid
 graph LR
@@ -142,22 +191,28 @@ graph LR
 
 **PROOF**:
 Let $N_1 = (Q_1, \Sigma_1, \delta_1, q_1, F_1)$ recognize $A_1$, and
-$N_2 = (Q_2, \Sigma_2, \delta_2, q_2, F_2)$ recognize $A_2$.
+$N_2 = (Q_2, \Sigma_2, \delta_2, q_2, F_2)$ recognize $A_2$. Assume $Q_1\cap Q_2=\emptyset$ (rename the states if needed) and let $\Sigma=\Sigma_1\cup\Sigma_2$, extending $\delta_1,\delta_2$ with $\emptyset$ outside their alphabet.
 
-Construct $N = (Q, \Sigma, \delta, q_1, F_2)$ to recognize $A_1 \circ A_2$.
+Construct $N = (Q, \Sigma, \delta, q_1, F_2)$ to recognize $A_1 \circ A_2$:
 
 1. $Q = Q_1 \cup Q_2$.
 2. $q_1$ is the same as the start state of $N_1$.
 3. $F_2$ are the same accept states as the ones of $N_2$.
-4. Define $\delta$ so that $\forall q\in Q \land \forall a \in \Sigma_{\varepsilon}$, $$
-\delta(q, a) =
+4. For every $q\in Q$ and $a\in\Sigma_\varepsilon$,
+$$\delta(q, a) =
 \begin{cases} 
-\delta_1(q, a) & q \in Q_1 \text{ and } q \notin F_1 \\ 
-\delta_1(q, a) & q \in F_1 \text{ and } a \neq \varepsilon \\ 
-\delta_1(q, a) \cup \{q_2\} & q \in F_1 \text{ and } a = \varepsilon \\ 
-\delta_2(q, a) & q \in Q_2
-\end{cases}
-$$
+\delta_1(q, a) & q \in Q_1 \text{ and } q \notin F_1, \\ 
+\delta_1(q, a) & q \in F_1 \text{ and } a \neq \varepsilon, \\ 
+\delta_1(q, a) \cup \{q_2\} & q \in F_1 \text{ and } a = \varepsilon, \\ 
+\delta_2(q, a) & q \in Q_2.
+\end{cases}$$
+
+>[!info] **Correctness.**
+($\supseteq$) If $w=xy$ with $x\in A_1$ and $y\in A_2$, $N$ follows an accepting run of $N_1$ on $x$, reaches a state of $F_1$, takes the $\varepsilon$-arrow to $q_2$ and then follows an accepting run of $N_2$ on $y$, ending in $F_2$. Hence $A_1\circ A_2\subseteq L(N)$.
+($\subseteq$) Let $r$ be an accepting run of $N$ on $w$. Since $F=F_2$ and $Q_1,Q_2$ are disjoint, the run must end in $Q_2$; the only edges from $Q_1$ to $Q_2$ are the new $\varepsilon$-arrows out of $F_1$, so the run crosses exactly once. Splitting $w$ at that crossing gives $w=xy$, where $x$ is read inside $N_1$ by a run ending in $F_1$ and $y$ is read inside $N_2$ by a run ending in $F_2$. Hence $x\in A_1$, $y\in A_2$ and $w\in A_1\circ A_2$.
+
+Therefore $L(N)=A_1\circ A_2$. $\blacksquare$
+
 ---
 
 ##### THEOREM 1.49: CLOSURE UNDER STAR - (PAGE 62)
@@ -165,7 +220,7 @@ $$
 
 **THESIS**: The class of regular languages is closed under the **star operation**.
 
-**PROOF IDEA**: We take an NFA $N_1$ for $A_1$ and modify it to recognize $A^*_1$, the resulting $N$ will be like $N_1$ with additional $\varepsilon$ arrows returning to the start state from the accept states. So that when the machine arrives to the end of a valid piece it can jump back and read the next one. 
+**PROOF IDEA**: We take an NFA $N_1$ for $A_1$ and modify it to recognize $A^*_1$: the resulting $N$ is like $N_1$ with additional $\varepsilon$-arrows returning to the start state from the accept states, so that when the machine arrives at the end of a valid piece it can jump back and read the next one. A new start state, which is also accepting, handles $\varepsilon$.
 
 ```mermaid
 graph LR
@@ -179,25 +234,26 @@ graph LR
 ```
 
 **PROOF**:
-Let $N_1 = (Q_1, \Sigma_1, \delta_1, q_1, F_1)$ recognize $A_1$.
-
-Construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $A^*_1$.
+Let $N_1 = (Q_1, \Sigma_1, \delta_1, q_1, F_1)$ recognize $A_1$, with $\Sigma=\Sigma_1$ and $q_0\notin Q_1$. Construct $N = (Q, \Sigma, \delta, q_0, F)$ to recognize $A^*_1$:
 
 1. $Q = \{q_0\} \cup Q_1$.
 2. $q_0$ is the new start state.
 3. $F = \{q_0\} \cup F_1$.
-4. Define $\delta$ so that $\forall q\in Q \land \forall a \in \Sigma_{\varepsilon}$, 
-$$
-\delta(q, a) =
+4. For every $q\in Q$ and $a\in\Sigma_\varepsilon$,
+$$\delta(q, a) =
 \begin{cases} 
-\delta_1(q, a) & q \in Q_1 \text{ and } q \notin F_1 \\ 
-\delta_1(q, a) & q \in F_1 \text{ and } a \neq \varepsilon \\ 
-\delta_1(q, a) \cup \{q_1\} & q \in F_1 \text{ and } a = \varepsilon \\ 
-\{q_1\} & q = q_0 \text{ and } a = \varepsilon \\ 
-\emptyset & q = q_0 \text{ and } a \neq \varepsilon
-\end{cases}
-$$
+\delta_1(q, a) & q \in Q_1 \text{ and } q \notin F_1, \\ 
+\delta_1(q, a) & q \in F_1 \text{ and } a \neq \varepsilon, \\ 
+\delta_1(q, a) \cup \{q_1\} & q \in F_1 \text{ and } a = \varepsilon, \\ 
+\{q_1\} & q = q_0 \text{ and } a = \varepsilon, \\ 
+\emptyset & q = q_0 \text{ and } a \neq \varepsilon.
+\end{cases}$$
 
+>[!info] **Correctness.**
+($\supseteq$) By induction on $k$. For $k=0$, $\varepsilon\in L(N)$ because $q_0\in F$. For $k\ge 1$, let $w=w_1\cdots w_k$ with each $w_i\in A_1$: $N$ takes the $\varepsilon$-arrow $q_0\to q_1$, follows an accepting run of $N_1$ on $w_1$, takes the $\varepsilon$-arrow from $F_1$ back to $q_1$, and repeats for $w_2,\dots,w_k$; the last factor ends in $F_1\subseteq F$. Hence $A_1^*\subseteq L(N)$.
+($\subseteq$) Let $r$ be an accepting run of $N$ on $w$. If $w=\varepsilon$ there is nothing to prove. Otherwise the first move is $q_0\to q_1$ (for $a\neq\varepsilon$, $\delta(q_0,a)=\emptyset$). Cut the run every time it takes an $\varepsilon$-arrow from a state of $F_1$ back to $q_1$. Between two consecutive cuts the run goes from $q_1$ to a state of $F_1$ without leaving $Q_1$, so it is an accepting run of $N_1$; the final segment ends in $F_1$ for the same reason, because no edge leads back to $q_0$. Hence $w$ is a concatenation of strings of $A_1$, so $w\in A_1^*$.
+
+Therefore $L(N)=A_1^*$. $\blacksquare$
 
 ---
 
@@ -314,9 +370,17 @@ $$\delta'(q_i, q_j) = (R_1)(R_2)^*(R_3) \cup (R_4)$$
 4. Compute CONVERT($G'$) and return its value.
 
 ---
-
 ##### CLAIM 1.65 - (PAGE 74)
+#CLAIM3
 
+**CLAIM**: For every GNFA $G$, CONVERT($G$) returns a regular expression equivalent to $G$.
+
+**PROOF IDEA**: Induction on the number $k$ of states of $G$.
+
+**PROOF**: If $k=2$, $G$ has a single arrow from $q_{start}$ to $q_{accept}$ labelled by a regular expression $R$, and $L(G)=L(R)$.
+
+If $k>2$, let $G'$ be the GNFA obtained by removing $q_{rip}$. Every accepting path in $G$ either avoids $q_{rip}$ — and is captured by $R_4$ — or passes through it, possibly looping on it, and is captured by $R_1(R_2)^*R_3$. Hence $G'$ is equivalent to $G$. 
+By the induction hypothesis CONVERT($G'$) is equivalent to $G'$, hence to $G$. $\blacksquare$
 
 ---
 
@@ -330,20 +394,19 @@ pumping length) where if $s$ is any string in A of length at least $p$, then $s$
 2. $|y| > 0$, and
 3. $|xy| \leq p$.
 
->[!info] Recall the notation where $|s|$ represents the length of string $s$, $y^i$ means that $i$ copies of $y$ are concatenated together, and $y^0$ equals $\varepsilon$.
+> [!info] Recall the notation where $|s|$ represents the length of string $s$, $y^i$ means that $i$ copies of $y$ are concatenated together, and $y^0$ equals $\varepsilon$.
 
->[!warning] Observe that without **condition 2** the theorem would be trivially true. **Condition 3** states that the pieces x and y together have length at most p. It is an extra technical condition that we occasionally find useful when proving certain languages to be **nonregular**.
+> [!warning] Observe that without **condition 2** the theorem would be trivially true. **Condition 3** states that the pieces x and y together have length at most p. It is an extra technical condition that we occasionally find useful when proving certain languages to be **nonregular**.
 
+**PROOF IDEA**: Let $M$ be a DFA for $A$. We assign the pumping length $p$ to be $p = |Q|$, and we show that any string $s \in A$ of length $\geq p$ may be broken into $xyz$. If there are no strings like that, the theorem becomes **vacuously true**.
 
-**PROOF IDEA**: Let $M$ be a DFA for $A$. We assign the pumping length $p$ to be $p = |Q|$, we show that any string $s \in A$ of length $\geq p$ may be broken into $xyz$. If there are no string like that the theorem becomes **vacuously true**.
-Then if there exists this string we consider now the sequence of states that $M$ goes through when computing it. It starts with $q_1$ and goes on until it reaches the end in state $q_{13}$, because $s \in A$ than $M$ accepts $s$, so $q_{13}$ is an **accept state**.
-If we let $n$ be the length of $s$, the sequence of states $q_1,...,q_{13}$ has length $n + 1$. Because $n$ is at least $p$, we know that $n + 1$ is greater than $p$, the number of states of M. Therefore we occur in the **pigeonhole principle**.
+If such a string exists, consider the sequence of states that $M$ goes through when computing it. It starts in $q_1$ and goes on until it reaches the end in an accept state, because $s \in A$ and $M$ accepts $s$. If we let $n$ be the length of $s$, the sequence of states has length $n + 1$. Because $n$ is at least $p$, we know that $n + 1$ is greater than $p$, the number of states of $M$. Therefore we occur in the **pigeonhole principle**.
 
->[!info] THE PIGEONHOLE PRINCIPLE:
->It is a fancy name for the rather obvious fact that if $p$ pigeons are placed into fewer than $p$ holes, some hole has to have more than one pigeon in it.
+> [!info] THE PIGEONHOLE PRINCIPLE:
+> It is a fancy name for the rather obvious fact that if $p$ pigeons are placed into fewer than $p$ holes, some hole has to have more than one pigeon in it.
 
+Example of the repetition of $q_9$:
 
-Example of the repetition of $q9$: 
 ```mermaid
 graph BT
     %% Definizione dei simboli della stringa
@@ -380,8 +443,8 @@ graph BT
     style end_empty fill:none,stroke:none
 ```
 
-
 After dividing it:
+
 ```mermaid
 graph LR
     q1((q1)) -->|x| q9((q9))
@@ -389,16 +452,25 @@ graph LR
     q9 -->|z| q13(((q13)))
 ```
 
-Now we consider for example that we run $M$ on input $xyyz$. So it starts with $q_1,...,q_9$ than it repeats two times $q_9,...,q_9$ and it finishes in the accept state $q_13$ thanks to $z$. Similarly any case of $xy^iz$ will be accepted and so every division of $s$ satisfies **condition 1**.
-For **condition 2** we already have it, because it was the part of $s$ that occurred between two different occurrences of state $q_9$.
-In order to get **condition 3**, we make sure that $q_9$ is the first repetition in the sequence. By the **pigeonhole principle**, the first $p + 1$ states in the sequence must contain a repetition. Therefore, $|xy|\leq p$.
+Now consider for example running $M$ on input $xyyz$: it starts with $q_1,\dots,q_9$, then repeats twice $q_9,\dots,q_9$, and finishes in the accept state $q_{13}$ thanks to $z$. Similarly every $xy^iz$ is accepted, so the division satisfies **condition 1**.
+
+For **condition 2** we already have it, because $y$ is the part of $s$ between two different occurrences of the state $q_9$.
+
+In order to get **condition 3**, we make sure that $q_9$ is the first repetition in the sequence. By the **pigeonhole principle**, the first $p + 1$ states in the sequence must contain a repetition. Therefore, $|xy| \leq p$.
 
 **PROOF**:
-Let $M = (Q, \Sigma, \delta, q_0, F) \land p = |Q|$. Let $s = s_1,...,s_n$ be a string in $A$ of length $n$,where $n \geq p$.
-Let $r_1,...,r_{n+1}$ be the sequences during the processing of $s$ so that $r_{n+1} = \delta(r_i,s_i) \text{ for } 1\leq i \leq n$. This sequence has length $n + 1$, which is at least $p + 1$.
-Among the first $p + 1$ elements in the sequence, two must be the same state, by the **pigeonhole principle**. We call the first of these $r_j$ and the second $r_l$. Because $r_l$ occurs among the first $p + 1$ places in a sequence, we have $l \leq p + 1$.
-Now let $x = s_1,..., s_{j−1}, y = s_j,..., s_{l−1}, and \ z = s_l,..., s_n$.
-SO by dividing $s$ we have $x$ that takes $M$ from $r_1,..., r_j$ , $y$ from $r_j,.., r_j$ , and $z$ from $r_j,.., r_{n+1}$, now $M$ must accept $xy^iz$ for $i \geq 0$. 
-We know that $j \neq l \to |y| > 0 \land l \leq p + 1 \to |xy| \leq p$. Thus we have satisfied all conditions of the **pumping lemma**.
+Let $M = (Q, \Sigma, \delta, q_0, F)$ and $p = |Q|$. Let $s = s_1\cdots s_n$ be a string in $A$ of length $n \geq p$. Let $r_1,\dots,r_{n+1}$ be the sequence of states visited while processing $s$, so that
+$$r_1 = q_0, \qquad r_{i+1} = \delta(r_i, s_i) \text{ for } 1 \leq i \leq n, \qquad r_{n+1} \in F.$$
+This sequence has length $n + 1$, which is at least $p + 1$. Among the first $p + 1$ elements two must be the same state, by the **pigeonhole principle**. We call the first of these $r_j$ and the second $r_l$, with $j < l \leq p + 1$.
 
->[!info] We can demonstrate non regularity by contradiction of the lemma, see page 80.
+Now let
+$$x = s_1\cdots s_{j-1}, \qquad y = s_j\cdots s_{l-1}, \qquad z = s_l\cdots s_n.$$
+Then:
+
+1. Reading $y$ from $r_j$ returns to $r_l = r_j$, so for every $i \geq 0$ the run on $xy^iz$ ends in $r_{n+1} \in F$; hence $xy^iz \in A$;
+2. $|y| = l - j > 0$;
+3. $|xy| = l - 1 \leq p$, because $l \leq p + 1$.
+
+Thus all conditions of the **pumping lemma** are satisfied. $\blacksquare$
+
+> [!info] We can demonstrate non regularity by contradiction of the lemma, see page 80.

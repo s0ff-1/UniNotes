@@ -122,3 +122,88 @@ Searching all possible divisors is exponential, because a number represented in 
 - [[TEOREMI - CAPITOLO 7#THEOREM 7.14 PATH IS IN P - (PAGE 288)|THEOREM 7.14]]
 - [[TEOREMI - CAPITOLO 7#THEOREM 7.15 RELPRIME IS IN P - (PAGE 289)|THEOREM 7.15]]
 - [[TEOREMI - CAPITOLO 7#THEOREM 7.16 EVERY CFL IS IN P - (PAGE 290)|THEOREM 7.16]]
+
+___
+
+##### BOOLEAN SATISFIABILITY
+
+A **Boolean variable** $x$ takes values in $\{0,1\}$. A **literal** is a variable or its negation ($x$ or $\neg x$). A **clause** is an OR of literals, and a **cnf-formula** is an AND of clauses:
+$$\varphi = (l_{11}\lor\cdots\lor l_{1k_1}) \land \cdots \land (l_{m1}\lor\cdots\lor l_{mk_m}).$$
+A **2cnf-formula** has at most two literals per clause, a **3cnf-formula** exactly three (distinct) literals per clause. A formula is **satisfiable** if some assignment of $0/1$ to its variables makes it true.
+
+> [!example] DEFINITION:
+> $$SAT = \{\langle\varphi\rangle \mid \varphi \text{ is a satisfiable cnf-formula}\},$$
+> $$3SAT = \{\langle\varphi\rangle \mid \varphi \text{ is a satisfiable 3cnf-formula}\},$$
+> $$2SAT = \{\langle\varphi\rangle \mid \varphi \text{ is a satisfiable 2cnf-formula}\}.$$
+
+$SAT$ is the canonical **NP-complete** problem: it belongs to NP (a satisfying assignment is a certificate verifiable in polynomial time) and every language in NP reduces to it. This is the **Cook–Levin theorem** (Theorem 7.37); we will prove it in §7.4. The same reduction, with a small encoding, shows that $3SAT$ is NP-complete (Corollary 7.42). The number of literals per clause is therefore the exact boundary: **3 is hard, 2 is easy**.
+
+###### THE IMPLICATION GRAPH
+
+A clause $(a \lor b)$ is logically equivalent to the two implications
+$$(\neg a \to b) \qquad\text{and}\qquad (\neg b \to a).$$
+The **implication graph** $G_\varphi$ of a 2cnf-formula $\varphi$ has one node for every literal $x,\neg x$, and for every clause $(a\lor b)$ the two directed edges $\neg a \to b$ and $\neg b \to a$. A unit clause $(a)$ gives the edge $\neg a \to a$.
+
+Along a directed path $a \Rightarrow^* b$, if $a$ is true then $b$ must be true: every edge preserves truth. This is the only property we need.
+
+> [!example] DEFINITION:
+> Two literals are in the same **strongly connected component** (SCC) of $G_\varphi$ if each is reachable from the other. SCCs can be computed in linear time (Tarjan or Kosaraju).
+
+> [!info] THEOREM: 2-SAT IS IN P.
+> $2SAT \in \mathbf{P}$; in fact it is decidable in **linear time** in the size of the formula.
+>
+> **Proof idea:** $\varphi$ is satisfiable iff **no variable has $x$ and $\neg x$ in the same SCC** of $G_\varphi$. If they are in the same SCC, any value of $x$ forces its negation. If they are not, order the SCCs topologically and set $x$ true iff the SCC of $x$ comes **after** the SCC of $\neg x$; every implication, hence every clause, is then satisfied.
+
+> [!info] EXAMPLE 1 — BUILDING THE GRAPH.
+> Let
+> $$\varphi = (x \lor y) \land (\neg x \lor \neg y) \land (\neg x \lor y).$$
+> The nodes are the four literals $x, \neg x, y, \neg y$. Each clause contributes two implications:
+>
+> | Clause | Implications |
+> |---|---|
+> | $(x \lor y)$ | $\neg x \to y$, $\neg y \to x$ |
+> | $(\neg x \lor \neg y)$ | $x \to \neg y$, $y \to \neg x$ |
+> | $(\neg x \lor y)$ | $x \to y$, $\neg y \to \neg x$ |
+>
+> The edge $\neg y \to \neg x$ appears twice; we keep a single copy. The resulting graph is:
+>
+> ```mermaid
+> graph LR
+>     subgraph A["SCC 1"]
+>         x["x"] --> ny["¬y"]
+>         ny --> x
+>     end
+>     subgraph B["SCC 2"]
+>         nx["¬x"] --> y["y"]
+>         y --> nx
+>     end
+>     x --> y
+>     ny --> nx
+> ```
+>
+> The SCCs are $\{x, \neg y\}$ and $\{y, \neg x\}$: no variable has both literals in the same component, so $\varphi$ is **satisfiable**. Ordering the components topologically, $\{x,\neg y\}$ comes before $\{y,\neg x\}$, therefore:
+> 	- $\operatorname{SCC}(x)$ is **before** $\operatorname{SCC}(\neg x)$, so $x = \text{false}$;
+> 	- $\operatorname{SCC}(y)$ is **after** $\operatorname{SCC}(\neg y)$, so $y = \text{true}$.
+>
+> Indeed $x = 0, y = 1$ gives $(0 \lor 1) \land (1 \lor 0) \land (1 \lor 1) = 1$. Note that $x = 1$ is impossible: the path $x \to \neg y \to \neg x \to y$ would force both $\neg x$ and $y$ to be true together with $x$.
+
+**SCCs OF AN UNSATISFIABLE FORMULA**:
+
+```mermaid
+graph LR
+    x["x"] --> ny["¬y"]
+    ny --> nx["¬x"]
+    nx --> y["y"]
+    y --> x
+```
+
+For $\varphi = (x\lor y)\land(x\lor\neg y)\land(\neg x\lor y)\land(\neg x\lor\neg y)$ the four literals collapse into a single SCC, so no assignment can satisfy $\varphi$.
+
+> [!info] ALTERNATIVE PROOF:
+> The **resolution** method gives the same result: repeatedly combine clauses $(x\lor\alpha)$ and $(\neg x\lor\beta)$ into $(\alpha\lor\beta)$; a 2cnf-formula is unsatisfiable iff the empty clause is eventually derived, and for 2cnf-formulas the number of derivable clauses is polynomial. This is the route of Problem 7.13/7.24 in the book; the SCC proof is faster and is the one used in the course.
+
+> [!info] FORWARD POINTER:
+> With the space complexity of Chapter 8 one can show more: $2SAT \in \mathbf{NL}$, and in fact $2SAT$ is **NL-complete** (Problem 8.20 in the book). We will see this when we treat $\mathbf{NL}$.
+
+###### THEOREMS LINKED:
+- [[TEOREMI - CAPITOLO 7#THEOREM 2-SAT IS IN P - (LECTURE NOTES)|2-SAT IS IN P]]

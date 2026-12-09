@@ -1,7 +1,6 @@
 ---
 
 ---
-
 ---
 ##### THEOREM 3.13 : MULTITAPE → SINGLE-TAPE - (PAGE 177)
 #THEOREM17
@@ -25,6 +24,9 @@ $S$ simulates $M$ step by step and accepts exactly when $M$ accepts.
 ##### ANIMATED PROCESS:
 
 ![[tm-3.13-multitape-single.gif]]
+
+
+>[!info] **WHY IT WORKS**: *Invariant*: after simulating $t$ steps of $M$, the single tape holds the $k$ tapes of $M$, separated by `#`, with each virtual head marked by a dotted symbol. Base: initialization. Step: the two passes read the $k$ symbols under the heads and update them exactly as $\delta$ does; when a head moves right onto a `#`, shifting creates the new cell. Hence $S$ accepts if and only if $M$ accepts. *Cost*: the used region has $O(t(n))$ cells, so one simulated step costs $O(t(n))$; $t(n)$ steps cost $O(t^2(n))$.
 
 ---
 ##### COROLLARY 3.15 : TURING-RECOGNIZABLE ↔ MULTITAPE - (PAGE 178)
@@ -61,6 +63,9 @@ BFS guarantees that every node of the tree is eventually visited until an accept
 ##### ANIMATED PROCESS:
 
 ![[tm-3.16-nondeterministic-deterministic.gif]]
+
+
+>[!info] **WHY IT WORKS**: Addresses enumerate the nodes of the computation tree in BFS order: every node has an address, and all addresses of length $\le d$ are simulated before those of length $d+1$. Hence, if $N$ has an accepting branch of length $\ell$, $D$ reaches it after finitely many steps and accepts; if $N$ has no accepting branch, $D$ may run forever, which is correct for a recognizer. If $N$ is a decider, every branch halts, so the tree has no infinite path; being finitely branching, it is finite (König's lemma), the BFS exhausts it and $D$ rejects.
 
 ---
 ##### COROLLARY 3.18 : NONDETERMINISTIC RECOGNITION - (PAGE 180)

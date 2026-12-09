@@ -1,5 +1,3 @@
-
-
 ___
 
 ##### THEOREM 2.9 : CHOMSKY NORMAL FORM - (PAGE 109)
@@ -24,6 +22,13 @@ $$A \to u_1A_1, \quad A_1 \to u_2A_2, \quad A_2 \to u_3A_3, \quad \dots, \quad A
 The $A_i$'s are new variables. We replace any terminal $u_i$ in the preceding rule(s) with the new variable $U_i$ and add the rule $U_i \to u_i$.
 
 This concludes the construction: the resulting grammar is in Chomsky normal form and is equivalent to $G$.
+
+>[!info] **WHY IT WORKS**: Each transformation preserves $L(G)$.
+>- *New start*: $S_0\to S$ adds only a fresh variable, so no new terminal string appears.
+>- *$\varepsilon$-elimination*: if $A\Rightarrow^*\varepsilon$, every derivation that uses $A\to\varepsilon$ is matched by the new rules that delete that occurrence; conversely, each new rule corresponds to a derivation in which $A$ vanishes.
+>- *Unit rules*: a chain $A\Rightarrow B\Rightarrow^* u$ is replaced by $A\to u$; the removed unit steps are simulated by the patched rules, so no string is lost or gained.
+>- *Long rules and terminals*: each application of the original rule corresponds to a fixed sequence of applications of the new ones, and vice versa.
+>- Hence $L(G')=L(G)$ and $G'$ is in Chomsky normal form. $\blacksquare$
 
 ---
 
@@ -89,6 +94,10 @@ graph LR
 ```
 
 
+
+>[!info] **WHY IT WORKS**: **Claim.** $P$ accepts $w$ if and only if $S\Rightarrow^*_{lm} w$.
+>- (⇒) *Invariant*: after each simulated step, the stack (top to bottom) holds the unexpanded suffix of the current leftmost intermediate string, and the input read so far matches the terminals already produced. Base: the stack holds $S\$. Step: expanding $A\to u$ replaces $A$ on top by $u$ (the shorthand pushes $u$ in reverse); matching a terminal $a,a$ pops it and consumes $a$. Acceptance: the stack holds $\$$ and the input is exhausted.
+>- (⇐) If $S\Rightarrow^*_{lm}w$, $P$ guesses the same sequence of rules (nondeterminism) and matches the terminals as they appear; since the derivation produces $w$, the run ends with an empty stack and accepts.
 
 ---
 

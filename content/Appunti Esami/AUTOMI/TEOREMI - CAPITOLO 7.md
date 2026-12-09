@@ -81,3 +81,34 @@ By induction on the length $l$, the entry $\text{table}(i,j)$ contains exactly t
 ![[cyk-theorem-7.16.gif]]
 
 ---
+##### THEOREM : 2-SAT IS IN P - (LECTURE NOTES)
+#THEOREM39
+
+**THESIS**: $2SAT = \{\langle\varphi\rangle \mid \varphi \text{ is a satisfiable 2cnf-formula}\}$ is in $\mathbf{P}$.
+
+**PROOF IDEA**: Build the implication graph $G_\varphi$: one node per literal and, for every clause $(a\lor b)$, the edges $\neg a\to b$ and $\neg b\to a$. Then $\varphi$ is satisfiable iff no variable has $x$ and $\neg x$ in the same SCC. If they are in the same SCC, no assignment works; otherwise, assigning each variable according to the topological order of the SCCs satisfies every implication, hence every clause.
+
+**PROOF**: Let $\varphi$ be a 2cnf-formula with variables $x_1,\dots,x_n$ and $m$ clauses.
+
+**Construction of $G_\varphi$.** The nodes are the $2n$ literals $x_i,\neg x_i$. For each clause $(a\lor b)$ add the edges $\neg a\to b$ and $\neg b\to a$; for a unit clause $(a)$ add $\neg a\to a$. The graph has $O(n)$ nodes and $O(n+m)$ edges.
+
+**Path lemma.** If there is a path $a\Rightarrow^* b$ in $G_\varphi$ and an assignment makes $a$ true, then it makes $b$ true. This follows by induction on the length of the path, because every edge $u\to v$ comes from a clause $(\neg u\lor v)$, which forces $v$ whenever $u$ is true. Equivalently, an assignment satisfies $\varphi$ iff it satisfies all implications of $G_\varphi$.
+
+**($\Rightarrow$)** Suppose $x$ and $\neg x$ lie in the same SCC. Then there are paths $x\Rightarrow^*\neg x$ and $\neg x\Rightarrow^* x$. If $x$ is true, the first path forces $\neg x$ true, a contradiction; if $x$ is false, then $\neg x$ is true and the second path forces $x$ true, again a contradiction. Hence no assignment satisfies $\varphi$.
+
+**($\Leftarrow$)** Suppose no variable and its negation share an SCC. Order the SCCs topologically and define
+$$x_i = \text{true} \iff \operatorname{SCC}(x_i) \text{ comes after } \operatorname{SCC}(\neg x_i).$$
+The two components are distinct, so the definition is well posed.
+
+> [!info] LEMMA: EVERY EDGE IS RESPECTED.
+> For every edge $a\to b$ of $G_\varphi$, if $a$ is true then $b$ is true.
+>
+> **Proof:** suppose $a$ is true and $b$ is false. By the definition of the assignment, $\operatorname{SCC}(a)$ comes after $\operatorname{SCC}(\neg a)$, while $\operatorname{SCC}(b)$ comes before $\operatorname{SCC}(\neg b)$. The edge $a\to b$ gives $\operatorname{SCC}(a)\le\operatorname{SCC}(b)$; the mirror edge $\neg b\to\neg a$, produced by the same clause $(\neg a\lor b)$, gives $\operatorname{SCC}(\neg b)\le\operatorname{SCC}(\neg a)$. Chaining,
+> $$\operatorname{SCC}(a)\le\operatorname{SCC}(b)<\operatorname{SCC}(\neg b)\le\operatorname{SCC}(\neg a)<\operatorname{SCC}(a),$$
+> i.e. $\operatorname{SCC}(a)<\operatorname{SCC}(a)$, impossible.
+
+Every clause $(l_1\lor l_2)$ is then satisfied: if it were false, $\neg l_1$ and $\neg l_2$ would be true, but the edge $\neg l_1\to l_2$ would force $l_2$ true — contradiction.
+
+**Running time.** Building $G_\varphi$ takes $O(n+m)$; SCCs take $O(n+m)$ with Tarjan or Kosaraju; the check on the $n$ pairs and the assignment take $O(n)$. Overall $O(n+m)$, hence polynomial (indeed linear), so $2SAT\in\mathbf{P}$.
+
+---

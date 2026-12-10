@@ -262,17 +262,20 @@ Therefore $L(N)=A_1^*$. $\blacksquare$
 
 **THESIS**: A language is regular if and only if some regular expression describes it.
 
-**NOTE**: this theorem has two directions so we will prove each direction separately.
+**NOTE**: the theorem has two directions. This block proves the first one (regular expression → NFA); the second one (NFA → regular expression) is Lemma 1.60 below.
 
 **LEMMA**: If a language is described by a regular expression, then it is regular.
 
-**PROOF IDEA**: Given a regular expression $R$ describing $A$, we show how to convert $R$ into a NFA recognizing $A$. So we are reminded that **if an NFA recognizes $A$, then it is regular**. 
+**PROOF IDEA**: Given a regular expression $R$ describing $L$, we convert $R$ into an NFA $N$ recognizing $L$. **Since a language recognized by an NFA is regular, this proves the lemma**.
 
 **PROOF**:
-Converting $R$ into an NFA we have to consider the six cases in the definition of an NFA.
+We proceed by **structural induction** on the regular expression $R$, considering the six cases of its definition.
 
-1. $R = a \text{ for some } a \in \Sigma$. Then $L(R) = \{a\}$ and the NFA recognizes it.
-   Formally we have $N = (\{q_1,q_2\}, \Sigma, \delta, q_1, \{q_2\})$
+**Base cases.**
+
+1. $R=a$ for some $a\in\Sigma$: $L(R)=\{a\}$ and
+$$N=(\{q_1,q_2\},\Sigma,\delta,q_1,\{q_2\})$$
+with $\delta(q_1,a)=q_2$ and $\delta(r,b)=\emptyset$ for every other pair $(r,b)$. Then $L(N)=\{a\}=L(R)$.
 
 ```mermaid
 graph LR
@@ -282,8 +285,9 @@ graph LR
     style start fill:none,stroke:none
 ```
 
-2. $R = \varepsilon$. Then $L(R) = \{\varepsilon\}$, and the following NFA recognizes $L(R)$.
-   Formally we have $N = (\{q_1\}, \Sigma, \delta, q_1, \{q_1\})$
+2. $R=\varepsilon$: $L(R)=\{\varepsilon\}$ and
+$$N=(\{q_1\},\Sigma,\delta,q_1,\{q_1\})$$
+with $\delta(q,a)=\emptyset$ for every $(q,a)$. Then $L(N)=\{\varepsilon\}=L(R)$.
 
 ```mermaid
 graph LR
@@ -292,7 +296,10 @@ graph LR
     style start fill:none,stroke:none
 ```
 
-3. $R = \emptyset$. Then $L(R) = \emptyset$, and the following NFA recognizes it.
+3. $R=\emptyset$: $L(R)=\emptyset$ and
+$$N=(\{q\},\Sigma,\delta,q,\emptyset)$$
+with $\delta(q,a)=\emptyset$ for every $a$. Then $L(N)=\emptyset=L(R)$.
+
 ```mermaid
 graph LR
     start(( )) --> q((q))
@@ -300,11 +307,17 @@ graph LR
     style start fill:none,stroke:none
 ```
 
-4. $R = R_1 \cup R_2$
-5. $R = R_1 \circ R_2$
-6. $R = R^*_1$
+**Inductive step.** Let $R_1,R_2$ be regular expressions and assume, as inductive hypothesis, that there exist NFAs $N_1,N_2$ with
+$$L(N_1)=L(R_1) \qquad\text{and}\qquad L(N_2)=L(R_2).$$
 
-For the last three we use the constructions given in the proof that the class of regular languages is closed under the regular operations.
+4. $R=R_1\cup R_2$: by the construction of Theorem 1.45 there is an NFA $N$ with
+$$L(N)=L(N_1)\cup L(N_2)=L(R_1)\cup L(R_2)=L(R).$$
+5. $R=R_1\circ R_2$: by the construction of Theorem 1.47 there is an NFA $N$ with
+$$L(N)=L(N_1)\circ L(N_2)=L(R_1)\circ L(R_2)=L(R).$$
+6. $R=R_1^\ast$: by the construction of Theorem 1.49 there is an NFA $N$ with
+$$L(N)=L(N_1)^\ast=L(R_1)^\ast=L(R).$$
+
+In every case $L(R)$ is recognized by an NFA. By structural induction, every language described by a regular expression is regular. $\square$
 
 ---
 

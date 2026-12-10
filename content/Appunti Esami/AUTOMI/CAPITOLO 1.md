@@ -73,7 +73,7 @@ The definition of the **NFA** is similar to DFA except for the **Transition Func
 In addition we ca say that a **NFA** and a **DFA** are **equivalent** if they recognize the same language.
 
 >[!example] DEFINITION:
->A **nondeterministic finite automaton** is a **5-tuple**  ($Q, \Sigma, \delta, q_0, F)$), where
+>A **nondeterministic finite automaton** is a **5-tuple**  ($Q, \Sigma, \delta, q_0, F)$, where
 >	1. $Q$ is a finite set called the **States**,
 >	2. $\Sigma$ is a finte set called the **Alphabet**,
 >	3. $\delta: Q \times \Sigma_\epsilon \longrightarrow \mathcal{P}(Q)$ is the **Transition Function**,

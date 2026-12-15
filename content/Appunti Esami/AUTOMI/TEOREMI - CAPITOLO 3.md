@@ -7,15 +7,14 @@
 
 **THESIS**: Every multitape Turing machine has an equivalent single-tape Turing machine.
 
-**PROOF IDEA**: Let $M$ be a multitape TM with $k$ tapes. Construct a single-tape TM $S$ that stores the contents of all $k$ tapes on its one tape, separated by the delimiter `#`, and marks the position of each virtual head with a dotted symbol. To simulate one move, $S$ scans the tape to read the symbols under the virtual heads, then makes a second pass to update the tapes.
+**PROOF IDEA**: Store the contents of the $k$ tapes of $M$ on the single tape of $S$, separated by delimiters, and mark the position of each virtual head by a dotted symbol. One move of $M$ is simulated by two passes over the used part of the tape.
 
-**PROOF**:
-Let $M$ have $k$ tapes. $S$ formats its tape as
-$$\#\,w_1w_2\cdots w_n\,\#\,\sqcup\,\#\,\sqcup\,\#\cdots\#$$
-with $k+1$ delimiters and a dotted version of each tape symbol to mark the virtual heads.
-1. **Initialization.** $S$ writes the input on its tape and formats it to represent all $k$ tapes.
-2. **Simulating a move.** $S$ scans from the first `#` to the $(k+1)$-st `#` to determine the symbols under the virtual heads, then makes a second pass to update the tapes according to $M$'s transition function.
-3. **Moving onto a blank.** If a virtual head moves right onto a `#`, $S$ writes a blank there and shifts the contents from that cell to the rightmost `#` one unit right, making room for the new tape cell.
+**PROOF**: Let $M$ be a $k$-tape TM. Construct a single-tape TM $S$ that keeps its tape in the form
+$$\#\,w_1\cdots w_n\,\#\,\sqcup\,\#\,\sqcup\,\#\cdots\#$$
+with $k+1$ delimiters `#`, one block per tape, and a dotted version of a symbol to mark the position of each virtual head.
+1. **Initialization.** $S$ writes the input on its tape and formats it to represent the $k$ tapes.
+2. **Simulating a move.** $S$ scans from the first `#` to the $(k+1)$-st `#` to determine the symbols under the virtual heads; then it makes a second pass to update the tapes according to the transition function of $M$.
+3. **Moving onto a blank.** If a virtual head moves right onto a `#`, $S$ writes a blank there and shifts the contents from that cell up to the rightmost `#` one unit to the right, making room for the new cell.
 
 $S$ simulates $M$ step by step and accepts exactly when $M$ accepts.
 

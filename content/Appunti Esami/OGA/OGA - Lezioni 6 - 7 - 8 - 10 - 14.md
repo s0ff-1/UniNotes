@@ -1074,6 +1074,7 @@ graph LR
 
 Il documento si articola in **12 sezioni**, che vanno dal quadro d'insieme fino ai numeri e alla richiesta di fondi.
 
+
 | # | Sezione | Domanda a cui risponde |
 |---|---|---|
 | 1 | **Executive Summary** | Perché questo progetto merita di essere letto? |
